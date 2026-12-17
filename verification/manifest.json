@@ -1,0 +1,56 @@
+{
+  "title": "Sharp constants for grouping smooth Rényi entropy",
+  "version": "1.0.0",
+  "date": "2026-12-18",
+  "repository": "https://github.com/yxchen-leo/smooth-renyi-grouping",
+  "tag": "v1.0.0",
+  "paper": "output/pdf/SmoothGrouping.pdf",
+  "pages": 7,
+  "pdf_sha256": "f9a9a8e01727f12e0d9bef1544a0b79f4ec9a3a9e57bf946b0281df3df45f658",
+  "paper_source": "paper/main.tex",
+  "engine": "Tectonic 0.17.0+20260731",
+  "python": "3.13.13",
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "local_modules": 12,
+  "upstream_modules": 0,
+  "pinned_packages": 9,
+  "proof": "lean/Solution.lean",
+  "specification": "lean/Challenge.lean",
+  "specification_placeholders": 2,
+  "theorem_types": [
+    "SmoothGroupingClaim.optimum",
+    "SmoothGroupingClaim.criterion86"
+  ],
+  "axiom_audit": [
+    "SmoothGroupingClaim.optimum",
+    "SmoothGroupingClaim.criterion86",
+    "EntropyGrouping.law",
+    "EntropyGrouping.group_size",
+    "EntropyGrouping.violates_86",
+    "EntropyGrouping.grouped_bound",
+    "EntropyGrouping.least_coefficient",
+    "EntropyGrouping.smooth_least_coefficient",
+    "EntropyGrouping.exponentiate_entropy",
+    "EntropyGrouping.equation_86_iff",
+    "EntropyGrouping.entropy_least"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proof_check": "Direct Lean build in a clean object directory, type comparison across separate environments, axiom audit, leanchecker -v --fresh Audit",
+  "started_utc": "2026-12-17T22:47:34+00:00",
+  "completed_utc": "2026-12-17T22:53:56+00:00",
+  "scope": "Theorem 1.1 on the optimal coefficient and validity threshold, and Example 1.2.",
+  "limits": "Lean handles finite arrays padded to whole blocks. The strict nonattainment clause, extremizing sequences, the finite-alphabet asymptotic and the extension to side information are proved in the manuscript.",
+  "records": [
+    "verification/lean.log",
+    "verification/paper.log",
+    "verification/computations.log"
+  ],
+  "integrity": "verification/SHA256SUMS",
+  "ci": "Python quick checks only",
+  "review": "Agent-reviewed. No independent peer review claimed."
+}

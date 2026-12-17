@@ -1,0 +1,29 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+PINNED 9 Git revisions including Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+COMPILE GroupingSpec
+COMPILE Grouping
+COMPILE GroupingBound
+COMPILE GroupingSharp
+COMPILE GroupingSmooth
+COMPILE GroupingFixed
+COMPILE GroupingEntropy
+COMPILE GroupingOptimal
+COMPILE SmoothGrouping
+COMPILE Challenge
+COMPILE Solution
+COMPILE Audit
+AXIOMS SmoothGroupingClaim.optimum Classical.choice Quot.sound propext
+AXIOMS SmoothGroupingClaim.criterion86 Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.law Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.group_size Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.violates_86 Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.grouped_bound Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.least_coefficient Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.smooth_least_coefficient Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.exponentiate_entropy Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.equation_86_iff Classical.choice Quot.sound propext
+AXIOMS EntropyGrouping.entropy_least Classical.choice Quot.sound propext
+MATCH SmoothGroupingClaim.optimum
+MATCH SmoothGroupingClaim.criterion86
+REPLAY leanchecker -v --fresh Audit
+PASS fresh replay including the solution and its dependency closure

@@ -1,0 +1,31 @@
+{
+  "lean": "4.34.1",
+  "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+  "modules": [
+    "GroupingSpec",
+    "Grouping",
+    "GroupingBound",
+    "GroupingSharp",
+    "GroupingSmooth",
+    "GroupingFixed",
+    "GroupingEntropy",
+    "GroupingOptimal",
+    "SmoothGrouping",
+    "Challenge",
+    "Solution",
+    "Audit"
+  ],
+  "audit": [
+    "SmoothGroupingClaim.optimum",
+    "SmoothGroupingClaim.criterion86",
+    "EntropyGrouping.law",
+    "EntropyGrouping.group_size",
+    "EntropyGrouping.violates_86",
+    "EntropyGrouping.grouped_bound",
+    "EntropyGrouping.least_coefficient",
+    "EntropyGrouping.smooth_least_coefficient",
+    "EntropyGrouping.exponentiate_entropy",
+    "EntropyGrouping.equation_86_iff",
+    "EntropyGrouping.entropy_least"
+  ]
+}

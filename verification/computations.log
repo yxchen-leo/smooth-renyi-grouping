@@ -1,0 +1,14 @@
+B=3, rho=5: scaled left side > 1000000, right side = 924660
+Exact prefix comparisons 44001, grouping identities 7560
+Illustrative Decimal values, B=4, rho=1, normalized loss of the construction
+eps=0, N=100, retained=97, loss/(2v)=1.01657789
+eps=0, N=10000, retained=9997, loss/(2v)=1.00016666
+eps=0, N=1000000, retained=999997, loss/(2v)=1.00000167
+eps=0, N=100000000, retained=99999997, loss/(2v)=1.00000002
+eps=0, N=1000000000000, retained=999999999997, loss/(2v)=1.00000000
+eps=1/4, N=100, retained=25, loss/(2v)=1.30834338
+eps=1/4, N=10000, retained=337, loss/(2v)=1.02384137
+eps=1/4, N=1000000, retained=3457, loss/(2v)=1.00166765
+eps=1/4, N=100000000, retained=34633, loss/(2v)=1.00019295
+eps=1/4, N=1000000000000, retained=3464093, loss/(2v)=1.00000210
+PASS computation output agrees with the checked-in values

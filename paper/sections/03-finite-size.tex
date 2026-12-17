@@ -1,0 +1,153 @@
+\section{The loss for a bounded alphabet}\label{sec:finite}
+
+In this section $B>1$. Let $C_N$ denote the maximum of $\mathcal R(p)$
+over the decreasing probability vectors on at most $N$ letters, for
+fixed $B,\rho,\eps$. The bound on the alphabet applies \emph{before}
+truncation. This distinction will account for two different scales.
+The maximum exists by continuity of \eqref{eq:retain} on the closed
+ordered simplex and positivity of $F_\eps(p)$.
+
+Define
+\begin{equation}\label{eq:gamma}
+ \gamma=\max_{0\le l\le B,\ l\in\Z}(l^{1/d}-kl),\qquad
+ c_0=k(B-1)-\gamma .
+\end{equation}
+Here $\gamma>0$ by taking $l=1$. For $1\le l<B$ we have
+$l^{1/d}-kl<B^{1/d}-k=k(B-1)$ and the endpoints give zero.
+Thus $c_0>0$.
+
+\begin{thm}[Finite-alphabet asymptotic]\label{th:finite}
+With $a_*$ and $A_*$ as in the proof of Theorem~\ref{th:sharp}, set
+\[
+ v_N=\begin{cases}
+       (1-a_*)/N,&\eps=0,\\[2pt]
+       a_*\big(\eps/(sN)\big)^{1/d},&0<\eps<1 .
+     \end{cases}
+\]
+For each fixed error level,
+\begin{equation}\label{eq:asymp}
+ C_{B,\rho}-C_N
+ =dA_*^{d-1}c_0v_N+(1-a_*)v_N^{d-1}
+       +o\big(v_N+v_N^{d-1}\big).
+\end{equation}
+In particular, the exponent of $N^{-1}$ in the leading loss is
+$\min(1,\rho)$ at zero error and $\min(1,\rho)/(1+\rho)$ at each
+fixed positive error. When $\rho=1$ both displayed terms contribute
+to the leading constant.
+\end{thm}
+
+The remainder in \eqref{eq:asymp} is relative to the sum of the two
+scales. For $\rho\ne1$ the formula identifies the leading term only.
+
+\begin{proof}
+For a decreasing nonnegative vector $w$ beginning at a block boundary,
+the sum of its block norms minus $k$ times its mass is at most
+$\gamma w_1$. To see this, write $w$ as a sum of initial strings of
+ones with coefficients $w_i-w_{i+1}$, using a final zero. The functional
+is subadditive and positively homogeneous. A string of $i$ ones has
+value $l^{1/d}-kl$ with $l$ the remainder of $i$ modulo $B$.
+Applying this bound to the tail after the first block, with $m=u_B$,
+yields
+\begin{equation}\label{eq:tailbound}
+ A(a)-R\ge k(L_1-a)-\gamma m .
+\end{equation}
+
+\head{Lower bound on the loss}
+Take maximizers for $C_N$. Theorem~\ref{th:sharp} shows $C_N\to C_{B,\rho}$,
+so Proposition~\ref{prop:stable} gives $u_1\to a_*>0$ and $u_2\to0$.
+The estimate
+\[
+ 0\le a-u_1\le\frac{\sum_{i=2}^B u_i^d}{u_1^{d-1}}
+   \le (u_2/u_1)^{d-1}\sum_{i=2}^B u_i
+\]
+shows $L_1-a\ge(1-o(1))(B-1)m$. Hence $A(a)-R\ge(c_0-o(1))m$.
+Both $A(a)$ and $R$ tend to $A_*$.
+
+If $\eps=0$, the $N-B$ tail positions have total mass
+$1-L_1\to1-a_*$ and are bounded above by $m$. They give
+\[
+ m\ge(1-o(1))v_N,\qquad
+ \sum_{i>B}u_i^d\ge\frac{(1-L_1)^d}{(N-B)^{d-1}}
+      =(1-a_*+o(1))v_N^{d-1}.
+\]
+If $\eps>0$, let $j$ be the last positive retained index. There
+are eventually more than $B+1$ positive entries, since the mass after
+the first entry tends to $1-a_*>0$ and $u_2\to0$. For $i<j$,
+$q_i=p_i\ge\eps/N$, because the discarded mass consists of at most
+$N$ portions each bounded by $p_i$. Since
+$\sum_i u_i^d\to a_*^d$, this gives
+\[
+ u_i\ge\left(\frac{\eps\sum_\ell u_\ell^d}{sN}\right)^{1/d}
+        =(1+o(1))v_N\qquad(i<j).
+\]
+Thus $m\ge(1-o(1))v_N$. Summing $u_i u_i^{d-1}$ for $B<i<j$
+and using $u_j\le u_2\to0$ gives the same lower bound on the tail
+power sum as at zero error. The claimed lower estimate for
+$C_{B,\rho}-C_N$ follows from~\eqref{eq:loss} by the mean value theorem.
+
+\head{A matching alphabet}
+Choose an $l$ attaining \eqref{eq:gamma}. Take $n$ retained letters
+with $n\equiv l\bmod B$, let $u_1=a_*$ and put
+$x=u_2=\cdots=u_n=(1-a_*)/(n-1)$. At zero error take $n$ maximal
+subject to $n\le N$. At positive error put
+\[
+ \eta_N=N^{-(d-1)/(2d)}
+\]
+and take $n$ maximal in this residue class subject to
+$n\le 1+(1-a_*)/((1+\eta_N)v_N)$. In both cases $n\to\infty$ and
+$x/v_N\to1$. At positive error $n=O(N^{1/d})<N$ eventually, and
+\begin{equation}\label{eq:append}
+ \frac{s x^d}{a_*^d+(1-a_*)x^{d-1}}\ge\frac{\eps}{N-n}
+\end{equation}
+for all sufficiently large $N$. Indeed, this is equivalent to
+\[
+ (x/v_N)^d\ge
+ \frac{1+(1-a_*)x^{d-1}/a_*^d}{1-n/N}.
+\]
+The left side is at least $(1+\eta_N)^d$, while the right side is
+$1+O(N^{-(d-1)/d})$. Thus the normalized masses $q_i=su_i^d/\sum u_i^d$
+can be followed by $N-n$ equal probabilities of total mass $\eps$
+without disturbing the order. If $\eps=0$ use zero padding.
+
+All tail blocks are constant except the final partial block. Its
+excess over $k$ times its mass is $\gamma x$, so
+\[
+ a=a_*+O(x^d),\quad
+ R=a+k(1-L_1)+\gamma x=A_*-c_0x+O(x^d),\quad
+ \sum_{i>B}u_i^d=(1-a_*)x^{d-1}-(B-1)x^d .
+\]
+Substitution in \eqref{eq:ratio} gives the reverse estimate
+in \eqref{eq:asymp}.
+\end{proof}
+
+\begin{exmp}[The scale change at $B=4$, $\rho=1$]\label{ex:finite}
+Here $k=1/2$, $a_*=1/3$, $A_*=2/3$, $\gamma=1/2$ and $c_0=1$.
+Thus $C_{4,1}=1/3$ and the predicted loss is asymptotic to $2v_N$.
+Use $m$ equal tail entries $x=2/(3m)$ after the leading $1/3$ in
+the normalized vector, with $m$ a multiple of four. The last block
+then has one positive entry. At zero error take $m$ as large as
+possible with $m+1\le N$. At error $1/4$ the last retained probability
+is $3/(m(m+4))$. Choose the largest such multiple satisfying
+$(m+8)^2\le12N+52$, which is exactly the condition that the discarded
+mass fits in the remaining positions. In each case $x/v_N\to1$.
+The following values of $(1/3-\mathcal R(p))/(2v_N)$ are for these
+explicit inputs, rounded to six places.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$\eps$ & $N=10^2$ & $N=10^4$ & $N=10^6$ & $N=10^8$\\
+\midrule
+$0$   & 1.016578 & 1.000167 & 1.000002 & 1.000000\\
+$1/4$ & 1.308343 & 1.023841 & 1.001668 & 1.000193\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, at $N=10^4$ the positive-error construction retains
+$337$ letters. The table illustrates the construction and makes
+no assertion that it maximizes the ratio at any fixed $N$.
+\end{exmp}
+
+For completeness, with $B=1$ we have $1-\mathcal R(p)=\sum_i u_i^d$.
+At $\eps=0$ convexity gives exactly $1-C_N=N^{1-d}$ in that case.
+The assumption $B>1$ in Theorem~\ref{th:finite} ensures that the
+distinguished leading mass is bounded away from zero.

@@ -1,0 +1,14 @@
+Sharp constants for grouping smooth Rényi entropy
+Version 1.0.0
+
+Copyright 2026 Chen Yanxi for the new material.
+
+The original Lean code, Python programs, build and verification scripts,
+and workflow are licensed under the Apache License, Version 2.0. See LICENSE.
+The manuscript, including its TeX sources, any figures and the PDF, is
+excluded from the software license. Copyright 2026 Chen Yanxi.
+All rights reserved for the manuscript.
+
+The paper build script adapts Chen Yanxi's earlier Apache-2.0 software
+from planar-cosine-sums, with the output name and source date changed.
+Mathlib is a separately licensed external dependency and is not bundled.

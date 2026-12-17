@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Sharp constants for grouping smooth Rényi entropy
+  description: For each fixed error level, we determine the least coefficient for grouping consecutive symbols
+    of a decreasing source in the exponentiated smooth Rényi entropy. We characterize near equality and
+    compute the leading loss under an input alphabet bound.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Sharp constants for grouping smooth Rényi entropy
+    authors:
+      - Chen Yanxi
+    id: output/pdf/SmoothGrouping.pdf
+    type: paper
+    relationship: formalizes
+    location: Theorem 1.1 on the optimal coefficient and validity threshold, and Example 1.2.
+    note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+  - title: Soft Guessing Under Logarithmic Loss Allowing Errors and Variable-Length Source Coding
+    authors:
+      - Shota Saito
+      - Hamdi Joudeh
+    id: https://arxiv.org/abs/2510.09015v1
+    type: paper
+    relationship: adapts
+    note: Equation (86) and the proposed extension beyond groups of size two.
+classification:
+  arxiv:
+    - cs.IT
+    - math.IT
+  msc2020:
+    - 94A17
+    - 26D15
+    - 94A24
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.34.1, Mathlib, leanchecker, Python and TeX.
+  notes: The standalone edition used OpenAI Codex (GPT-6). No more specific model identifier is asserted for
+    the earlier source notes. AI assistance was extensive in research, proof development, computation, writing
+    and verification. See docs/contributions.md.
+status:
+  scope: Theorem 1.1 on the optimal coefficient and validity threshold, and Example 1.2. The separate
+    specification placeholders are outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: SmoothGroupingClaim.optimum
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+    - declaration: SmoothGroupingClaim.criterion86
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+fidelity:
+  divergences: Lean handles finite arrays padded to whole blocks. The strict nonattainment clause, extremizing
+    sequences, the finite-alphabet asymptotic and the extension to side information are proved in the
+    manuscript.
+review:
+  status: agent-reviewed
+  notes: The proof sources, compiled theorem types, axiom lists and manuscript correspondence were reviewed
+    with Codex. No independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, least coefficient in the entropy inequality
+      lean: SmoothGroupingClaim.optimum
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, necessary and sufficient condition for (1.3)
+      lean: SmoothGroupingClaim.criterion86
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: Saito and Joudeh proved the two-symbol case. Koga supplied the majorization formula. Kuzuoka
+  introduced the conditional convention used in Section 4.
+repository:
+  role: substantive-development

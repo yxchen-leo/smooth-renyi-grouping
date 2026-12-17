@@ -1,0 +1,46 @@
+\section{An extension with side information}
+
+For a finite joint law $p=(p_{iy})$ sort the $i$'s separately for
+each $y$. Let $Z$ be the block index in the resulting order, so that
+the map defining $Z$ may depend on the side information $Y$.
+Use Kuzuoka's conditional smoothing with one joint budget
+\cite[Eqs.~(1)--(4)]{Kuzuoka}. In power form it is
+\[
+ F_\eps(X\mid Y)=
+ \min_{\substack{0\le q\le p\\ \sum_{i,y}q_{iy}\ge s}}
+           \sum_y\Big(\sum_i q_{iy}^{1/d}\Big)^d .
+\]
+This is the exponential $2^{\rho H^\eps_\alpha(X\mid Y)}$ in that
+convention. In particular an entire row may be discarded.
+
+\begin{cor}\label{cor:side}
+For every fixed error level,
+\[
+ F_\eps(Z\mid Y)\le s+C_{B,\rho}F_\eps(X\mid Y).
+\]
+The coefficient is optimal over all finite joint laws.
+\end{cor}
+\begin{proof}
+Choose a minimizer of total mass $s$ and write $s_y=\sum_iq_{iy}$.
+At these fixed row masses the minimizations decouple, so truncation
+in each row gives another minimizer. For a positive row mass,
+the block proof through \eqref{eq:ratio} applies to this truncated
+row without normalizing its original mass. It bounds its grouped
+power by $s_y$ plus $C_{B,\rho}$ times its original retained power.
+A zero row contributes zero to both powers. The grouped truncations
+are jointly feasible. Sum the row inequalities and use $\sum_y s_y=s$.
+A constant $Y$ gives sharpness by Theorem~\ref{th:sharp}.
+\end{proof}
+
+\section{Verification scope}
+In the accompanying Lean development, \texttt{entropy\_least} proves
+the least-coefficient assertion using the infimum and the base-two
+logarithm, and \texttt{equation\_86\_iff} proves the criterion.
+The arrays have a whole number of blocks. Appending zeros leaves
+both powers unchanged and covers any finite alphabet.
+The proof of \texttt{retain\_minimizes} uses elementary mass transfers.
+The example is checked separately by \texttt{law},
+\texttt{group\_size} and \texttt{violates\_86}. These declarations are
+in the namespace \texttt{EntropyGrouping}. Nonattainment, the sequence
+criterion, the finite-alphabet asymptotic and the conditional extension
+are proved here on paper.
