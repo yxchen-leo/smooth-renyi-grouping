@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Specify the block size, zero padding, smoothing convention and sharpness for finite sources. Distinguish the formal optimum from the paper proof of nonattainment. The manuscript and proof sources are unchanged from v1.0.0.
+
 ## 1.0.0 · 18 December 2026
 
 First standalone edition of *Sharp constants for grouping smooth Rényi entropy*.

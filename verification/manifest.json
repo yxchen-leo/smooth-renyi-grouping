@@ -1,9 +1,9 @@
 {
   "title": "Sharp constants for grouping smooth Rényi entropy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-18",
   "repository": "https://github.com/yxchen-leo/smooth-renyi-grouping",
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "paper": "output/pdf/SmoothGrouping.pdf",
   "pages": 7,
   "pdf_sha256": "f9a9a8e01727f12e0d9bef1544a0b79f4ec9a3a9e57bf946b0281df3df45f658",
@@ -52,5 +52,6 @@
   ],
   "integrity": "verification/SHA256SUMS",
   "ci": "Python quick checks only",
-  "review": "Agent-reviewed. No independent peer review claimed."
+  "review": "Agent-reviewed. No independent peer review claimed.",
+  "manuscript_version": "1.0.0"
 }

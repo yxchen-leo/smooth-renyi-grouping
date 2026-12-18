@@ -1,6 +1,6 @@
 # Verification record
 
-These records describe the local preparation of version 1.0.0. The [manifest](manifest.json) gives the pinned versions and scope. [SHA256SUMS](SHA256SUMS) covers the released files except itself. Generated caches and build outputs under `build/` are excluded.
+Repository release v1.0.1 updates the documentation. The logs describe the unchanged paper, computation and Lean sources of version 1.0.0. The [manifest](manifest.json) gives the pinned versions and scope. [SHA256SUMS](SHA256SUMS) covers the released files except itself. Generated caches and build outputs under `build/` are excluded.
 
 | Record | What was run |
 |---|---|

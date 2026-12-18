@@ -1,4 +1,4 @@
-# Reproducing version 1.0.0
+# Reproducing repository release v1.0.1
 
 Use the repository root as the working directory. Commands use `python` for Python 3.10 or later, with the standard library only. On systems where it is called `python3`, substitute that command. Use a clean checkout with LF line endings. On Windows a short checkout path is helpful.
 
