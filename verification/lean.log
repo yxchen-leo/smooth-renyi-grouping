@@ -1,29 +1,121 @@
-Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
-PINNED 9 Git revisions including Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
-COMPILE GroupingSpec
-COMPILE Grouping
-COMPILE GroupingBound
-COMPILE GroupingSharp
-COMPILE GroupingSmooth
-COMPILE GroupingFixed
-COMPILE GroupingEntropy
-COMPILE GroupingOptimal
-COMPILE SmoothGrouping
-COMPILE Challenge
-COMPILE Solution
-COMPILE Audit
-AXIOMS SmoothGroupingClaim.optimum Classical.choice Quot.sound propext
-AXIOMS SmoothGroupingClaim.criterion86 Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.law Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.group_size Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.violates_86 Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.grouped_bound Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.least_coefficient Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.smooth_least_coefficient Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.exponentiate_entropy Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.equation_86_iff Classical.choice Quot.sound propext
-AXIOMS EntropyGrouping.entropy_least Classical.choice Quot.sound propext
-MATCH SmoothGroupingClaim.optimum
-MATCH SmoothGroupingClaim.criterion86
-REPLAY leanchecker -v --fresh Audit
-PASS fresh replay including the solution and its dependency closure
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PIN mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PIN plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+PIN LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+PIN importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+PIN proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+PIN aesop 4a174c490d8707121c4a9290800489f105d85e07
+PIN Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+BUILD Challenge
+Challenge contains intentional placeholders outside the proof graph.
+BUILD GroupingSpec
+BUILD Grouping
+BUILD GroupingBound
+BUILD GroupingJointSpec
+BUILD GroupingFacts
+BUILD GroupingSharp
+BUILD GroupingSmooth
+BUILD GroupingFixed
+BUILD GroupingEntropy
+BUILD GroupingOptimal
+BUILD GroupingRho
+BUILD GroupingStrict
+BUILD GroupingJoint
+BUILD GroupingPeak
+BUILD GroupingLoss
+BUILD GroupingArrays
+BUILD GroupingRaw
+BUILD GroupingGain
+BUILD SmoothGrouping
+BUILD Solution
+BUILD Audit
+AXIOMS SmoothGroupingClaim.optimum [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.criterion86 [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.nonattainment [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.thresholdOne [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.fourLetters [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.extremizing [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.finiteTail [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.exampleFit [Classical.choice, Quot.sound, propext]
+AXIOMS SmoothGroupingClaim.conditional [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.law [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.group_size [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.violates_86 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.stats_mem [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.extremizing_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.factor_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.norm_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.norm_sum_le [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.norm_const [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.two_blocks [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.scalar_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_norm_linear [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_norm_first [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_norm_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_first [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.exponentiate_entropy [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.equation_iff_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.equation_86_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.norm_power [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.entry_le_norm [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.mass_le_norm [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.order_separates [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.order_drop [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.order_second [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.power_upper [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_implies_arrays [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_iff_arrays [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_least_coefficient [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_criterion [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.endGain_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.gain_block [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.gain_rows [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.finite_tail [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.joint_bddBelow [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.joint_single [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.joint_compare [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.joint_upper [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.joint_least [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.compact_stats [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.stats_eq_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.stats_limit_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.entropy_iff_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.entropy_least [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.bestFirst_spec [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.scalar_unique [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.rootMass_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.normalized_order [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.ratio_eq [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.retained_extremizing_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.threshold_one [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.fits_example [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.works_upper [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.necessary [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.least_coefficient [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.works_iff [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.criterion [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.retain_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.retain_antitone [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.retain_minimizes [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.sum_retain [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_isLeast [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.rows_antitone [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.sum_cells [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.before_cell [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.retain_rows [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.cells_first [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.grouped_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.probability_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.constant_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.cells_strict [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_strict [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.entropy_strict [Classical.choice, Quot.sound, propext]
+EXPORT Challenge with dependencies
+EXPORT Solution with dependencies
+Lake.Check matched 9 statements and checked 82 theorem dependencies.
+REPLAY exported solution in an empty kernel environment
+Lean default kernel accepts the solution
+PASS 22 fresh builds, 82 axiom reports, 9 statement comparisons and kernel replay.

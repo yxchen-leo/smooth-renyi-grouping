@@ -1,11 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
 
+public import GroupingSpec
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-!
 A four-letter counterexample to the proposed extension of (86) in
 S. Saito and H. Joudeh, arXiv:2510.09015v1. The proved range in Proposition 3
@@ -16,15 +17,6 @@ Logarithms are base two. Index i here is source symbol i+1 in the paper.
 namespace EntropyGrouping
 
 noncomputable section
-
-def P : Fin 4 → ℝ :=
-  ![531441/531444, 1/531444, 1/531444, 1/531444]
-
-def Z (j : Fin 2) : ℝ :=
-  ∑ i : Fin 4, if (i.val / 3 = j.val) then P i else 0
-
-def renyi {n : ℕ} (a : ℝ) (p : Fin n → ℝ) : ℝ :=
-  (1 - a)⁻¹ * Real.logb 2 (∑ i, (p i)^a)
 
 private def root (x : ℝ) : ℝ := x ^ ((6:ℝ)⁻¹)
 
@@ -106,8 +98,5 @@ theorem violates_86 :
   rw [Real.rpow_sub (by norm_num), exactP, coeff]
   exact lt_of_lt_of_le (by norm_num) lowerZ
 
-#print axioms law
-#print axioms group_size
-#print axioms violates_86
 end
 end EntropyGrouping

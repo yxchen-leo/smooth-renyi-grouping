@@ -1,5 +1,5 @@
 Sharp constants for grouping smooth Rényi entropy
-Version 1.0.0
+Version 1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
 
@@ -9,6 +9,10 @@ The manuscript, including its TeX sources, any figures and the PDF, is
 excluded from the software license. Copyright 2026 Chen Yanxi.
 All rights reserved for the manuscript.
 
-The paper build script adapts Chen Yanxi's earlier Apache-2.0 software
+The original paper build script adapted Chen Yanxi's earlier Apache-2.0 software
 from planar-cosine-sums, with the output name and source date changed.
+The present build, comparison and verification tools adapt Chen Yanxi's
+trace-tilting-inequality scripts at eca506d47983922b3737fdad703def2083ba4dbf.
+They use this project's source layout, inventories and finite tests. The
+margin check derives from the A279609-RH implementation identified there.
 Mathlib is a separately licensed external dependency and is not bundled.

@@ -1,5 +1,8 @@
-import GroupingEntropy
+module
 
+public import GroupingEntropy
+
+@[expose] public section
 open Finset
 namespace EntropyGrouping
 variable {B : ℕ} {ρ ε c : ℝ}

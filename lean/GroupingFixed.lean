@@ -1,6 +1,9 @@
-import GroupingSmooth
-import GroupingSharp
+module
 
+public import GroupingSmooth
+public import GroupingSharp
+
+@[expose] public section
 /-!
 The smooth coefficient cannot be improved even at a prescribed positive
 retained mass. Embed each strictly positive array in a probability vector

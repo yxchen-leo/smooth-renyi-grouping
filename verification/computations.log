@@ -11,4 +11,4 @@ eps=1/4, N=10000, retained=337, loss/(2v)=1.02384137
 eps=1/4, N=1000000, retained=3457, loss/(2v)=1.00166765
 eps=1/4, N=100000000, retained=34633, loss/(2v)=1.00019295
 eps=1/4, N=1000000000000, retained=3464093, loss/(2v)=1.00000210
-PASS computation output agrees with the checked-in values
+PASS exact checks and numerical examples

@@ -1,8 +1,6 @@
-"""Build from Lean source in a temporary directory and replay the solution closure.
+"""Compile fresh sources, report axioms and compare and replay the proof exports."""
+from __future__ import annotations
 
-Requires Python >= 3.10 and the pinned Lean and Mathlib builds. The default
-uses lean/.lake/packages populated by Lake. No repository files are written.
-"""
 import argparse
 import hashlib
 import json
@@ -11,158 +9,161 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-import time
+
+import check_axioms
+import check_comparator
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAN = ROOT / "lean"
-CONFIG = json.loads((LEAN / "replay.json").read_bytes())
-SPEC = json.loads((LEAN / "comparator.json").read_bytes())
-EXE = ".exe" if os.name == "nt" else ""
+PACKAGE = ROOT / "lean"
+PIN = "eb6cafb7290e8bd5f2937522d8d804f58f02bafc"
+MATHLIB = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+TOOLCHAIN = "leanprover/lean4:v4.35.0"
 
 
-def require(condition, message):
-    if not condition:
+def need(test: bool, message: str) -> None:
+    if not test:
         raise SystemExit(message)
 
 
-def execute(args, env=None):
-    # A virus scanner or another reader can briefly lock an olean on Windows.
-    for retry in range(6):
-        r = subprocess.run(list(map(str, args)), cwd=LEAN, env=env,
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        data = r.stdout.decode("utf-8", errors="replace")
-        if r.returncode == 0:
-            return data
-        if os.name != "nt" or "failed to open file" not in data or ": 32" not in data:
-            break
-        time.sleep(1 + retry)
-    raise SystemExit(f"{Path(args[0]).name} failed ({r.returncode})\n{data[-4500:]}")
+def command(args: list, directory: Path = PACKAGE) -> str:
+    proc = subprocess.run(args, cwd=directory, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                          encoding="utf-8", errors="replace")
+    need(proc.returncode == 0, f"Failed {args[0]}\n{proc.stdout}\n{proc.stderr}")
+    return proc.stdout.strip()
 
 
-def check_axioms(output):
-    entries = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", output)
-    expected = CONFIG["audit"]
-    require([name for name, _ in entries] == expected, f"Different audit coverage\n{output}")
-    allowed = set(SPEC["permitted_axioms"])
-    require(allowed == {"propext", "Quot.sound", "Classical.choice"}, "Axiom policy changed")
-    for name, axioms in entries:
-        actual = {s.strip() for s in axioms.split(",")}
-        require(actual <= allowed, "Unexpected axioms on " + name + ": " + axioms)
-        print(f"AXIOMS {name} {' '.join(sorted(actual))}", flush=True)
+def inputs() -> dict[str, str]:
+    files = list(PACKAGE.glob("*.lean"))
+    for path in ("lakefile.toml", "lean-toolchain", "lake-manifest.json",
+                 "audit.json", "comparator.json"):
+        files.append(PACKAGE / path)
+    return {p.relative_to(PACKAGE).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in sorted(files)}
 
 
-def source_check():
-    require((LEAN / "lean-toolchain").read_text().strip() ==
-            "leanprover/lean4:v" + CONFIG["lean"], "Toolchain mismatch")
-    source = {p.stem for p in LEAN.glob("*.lean")}
-    require(set(CONFIG["modules"]) == source, "Unexpected Lean source list")
-    require(set(SPEC["theorem_names"]) <= set(CONFIG["audit"]), "Interface outside audit")
-    # Challenge is an unproved specification. Local proof sources must be separate.
-    for m in CONFIG["modules"]:
-        s = (LEAN / (m + ".lean")).read_text(encoding="utf-8")
-        if m == "Challenge":
-            require(s.count("sorry") == len(SPEC["theorem_names"]), "Different specification")
-        else:
-            require(not re.search(r"(?m)^\s*import\s+Challenge\b", s), "Placeholder import")
-            require(not re.search(r"(?m)^\s*(?:axiom|sorry|admit)\b", s), "Unchecked term")
-    manifest = ROOT / "verification" / "upstream.json"
-    if not manifest.exists():
-        require(not (LEAN / "upstream").exists(), "Missing upstream manifest")
-        return []
-    index = json.loads(manifest.read_bytes())
-    require(index["mathlib"]["rev"] == CONFIG["mathlib"], "Upstream Mathlib mismatch")
-    require(set(index["order"]) == set(index["modules"]), "Bad dependency order")
-    require(len(index["order"]) == len(index["modules"]), "Duplicate upstream entry")
-    require(len(list((LEAN / "upstream").rglob("*.lean"))) == len(index["order"]),
-            "Different upstream file count")
-    for m in index["order"]:
-        path = LEAN / "upstream" / (m.replace(".", "/") + ".lean")
-        data = path.read_bytes().replace(b"\r\n", b"\n")
-        git_blob = b"blob " + str(len(data)).encode() + b"\x00" + data
-        require(hashlib.sha1(git_blob).hexdigest() == index["modules"][m]["sha"],
-                "Upstream blob differs for " + m)
-    for m in index["local"]:
-        data = (LEAN / (m + ".lean")).read_bytes().replace(b"\r\n", b"\n")
-        require(hashlib.sha256(data).hexdigest() == index["local_sha256_LF"][m],
-                "Comparison module differs for " + m)
-    return index["order"]
+def load(name: str) -> dict:
+    return json.loads((PACKAGE / name).read_text(encoding="utf-8"))
 
 
-def dependencies(opts):
-    tool = opts.lean_bin
-    if tool is None:
-        tool = Path(execute(["lean", "--print-prefix"]).strip()) / "bin"
-    tool = tool.resolve()
-    version = execute([tool / ("lean" + EXE), "--version"]).strip()
-    require("version " + CONFIG["lean"] + "," in version, "Unexpected Lean: " + version)
+def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
+    need((PACKAGE / "lean-toolchain").read_text("utf-8").strip() == TOOLCHAIN,
+         "Unexpected Lean toolchain")
+    prefix = Path(command(["lean", "--print-prefix"])).resolve()
+    tools = {name: prefix / "bin" / (name + (".exe" if os.name == "nt" else ""))
+             for name in ("lean", "leanc", "leanexport", "leanchecker", "lake")}
+    version = command([tools["lean"], "--version"])
+    need("version 4.35.0," in version and PIN in version, "Wrong Lean version\n" + version)
     print(version, flush=True)
-    math = opts.mathlib.resolve()
-    packages = opts.packages.resolve() if opts.packages else math.parent
-    manifest = json.loads((LEAN / "lake-manifest.json").read_bytes())
-    installed = []
-    for entry in manifest["packages"]:
-        name = entry["name"]
+    libs = [work]
+    packages = load("lake-manifest.json")["packages"]
+    pins = {p["name"]: p["rev"] for p in packages}
+    need(pins.get("mathlib") == MATHLIB and len(pins) == len(packages), "Bad lock file")
+    need(MATHLIB in (PACKAGE / "lakefile.toml").read_text("utf-8"), "Mathlib pin mismatch")
+    for p in packages:
+        name = p["name"]
+        if mathlib:
+            repo = mathlib if name == "mathlib" else mathlib / ".lake" / "packages" / name
+        else:
+            repo = PACKAGE / ".lake" / "packages" / name
+        need((repo / ".git").exists(), f"Missing checkout for {name}. Run lake exe cache get in lean/")
+        need(command(["git", "rev-parse", "HEAD"], repo) == p["rev"], f"Wrong commit for {name}")
+        need(not command(["git", "status", "--porcelain", "-uno"], repo),
+             f"Modified dependency {name}")
+        lib = repo / ".lake" / "build" / "lib" / "lean"
         if name == "mathlib":
-            require(entry["rev"] == CONFIG["mathlib"], "Manifest mismatch")
-        path = math if name == "mathlib" else packages / name
-        revision = execute(["git", "-C", path, "rev-parse", "HEAD"]).strip()
-        require(revision == entry["rev"], "Wrong revision of " + name)
-        lib = path / ".lake/build/lib/lean"
+            need((lib / "Mathlib.olean").is_file(), "Run lake exe cache get in lean/")
         if lib.is_dir():
-            installed.append(lib)
-    require(math / ".lake/build/lib/lean" in installed, "Build or cache Mathlib first")
-    print("PINNED", len(manifest["packages"]), "Git revisions including Mathlib", CONFIG["mathlib"],
-          flush=True)
-    return tool, installed
+            libs.append(lib)
+        print("PIN", name, p["rev"], flush=True)
+    libs.append(prefix / "lib" / "lean")
+    env = os.environ.copy()
+    env.update(LEAN_PATH=os.pathsep.join(map(str, libs)), LEAN_SYSROOT=str(prefix),
+               LEAN_NUM_THREADS="1", PATH=str(prefix / "bin") + os.pathsep + env["PATH"])
+    return tools, env
 
 
-def run(opts):
-    upstream = source_check()
-    if opts.sources_only:
-        print("Source inventory OK", len(CONFIG["modules"]), "local,", len(upstream), "upstream")
-        return
-    tool, libraries = dependencies(opts)
-    lean = tool / ("lean" + EXE)
-    with tempfile.TemporaryDirectory(prefix="study-", dir=opts.tmp) as d:
-        dest = Path(d).resolve()
-        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [dest, *libraries])),
-                   PATH=str(tool) + os.pathsep + os.environ["PATH"],
-                   MIMALLOC_PURGE_DELAY="0", LEAN_SYSROOT=str(tool.parent))
-        for m in [*upstream, *CONFIG["modules"]]:
-            external = m in upstream
-            origin = LEAN / "upstream" if external else LEAN
-            stem = m.replace(".", "/")
-            out = dest / (stem + ".olean")
-            out.parent.mkdir(exist_ok=True, parents=True)
-            flags = ["-DautoImplicit=false"] if external else []
-            print("COMPILE", m, flush=True)
-            result = execute([lean, "-j1", "-DElab.async=false", *flags, "-R", origin, "-o", out,
-                              origin / (stem + ".lean")], env)
-            if m != "Challenge":
-                require("declaration uses " + chr(96) + "sorry" not in result, "Proof hole in " + m)
-            if opts.verbose and result:
-                print(result.rstrip())
-            if m == "Audit":
-                check_axioms(result)
-        types = execute([lean, "-j1", "--run", ROOT / "scripts/CheckTypes.lean",
-                         *SPEC["theorem_names"]], env)
-        require(types.splitlines() == ["MATCH " + n for n in SPEC["theorem_names"]],
-                "Type comparison failed: " + types)
-        print(types.rstrip(), flush=True)
-        checker = tool / ("leanchecker" + EXE)
-        print("REPLAY leanchecker -v --fresh Audit", flush=True)
-        replay = execute([checker, "-v", "--fresh", "Audit"], env)
-        require("replaying Audit with --fresh" in replay, "Missing kernel replay marker")
-        print("PASS fresh replay including the solution and its dependency closure", flush=True)
+def inspect(audit: dict, config: dict, files: dict) -> list[str]:
+    targets = config["theorem_names"]
+    names = [*targets, *audit["additional_theorems"]]
+    need(len(targets) == 9 and len(names) == 82 and len(set(names)) == len(names)
+         and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
+         "Invalid or incomplete list of theorems")
+    need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
+         and config["definition_names"] == []
+         and set(config["permitted_axioms"]) == check_axioms.STANDARD,
+         "Unexpected comparator policy")
+    done = {"Mathlib"}
+    sources = set()
+    for row in audit["modules"]:
+        name = row["module"]
+        rel = name.replace(".", "/") + ".lean"
+        need(name not in done and rel in files, f"Bad module {name}")
+        text = (PACKAGE / rel).read_text("utf-8")
+        imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
+        need(imports == row["imports"] and "Challenge" not in imports
+             and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
+             f"Unexpected imports in {name}")
+        if name == "Challenge":
+            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)
+                 and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+                 "Challenge must contain exactly the listed independent proof obligations")
+        else:
+            forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
+            need(not re.search(forbidden, text), f"Unexpected proof shortcut in {name}")
+        sources.add(rel)
+        done.add(name)
+    need(sources == {f for f in files if f.endswith(".lean")} and
+         {"Challenge", "Solution", "SmoothGrouping"} <= done, "Module inventory mismatch")
+    return names
+
+
+def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
+    for row in audit["modules"]:
+        module = row["module"]
+        rel = Path(*module.split("."))
+        obj = (work / rel).with_suffix(".olean")
+        obj.parent.mkdir(parents=True, exist_ok=True)
+        print("BUILD", module, flush=True)
+        result = subprocess.run([lean, "-j1", "-DElab.async=false", "-o", obj,
+                                 rel.with_suffix(".lean")], cwd=PACKAGE, env=env,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                encoding="utf-8", errors="replace")
+        need(not result.returncode and obj.is_file(), result.stdout or f"Failed {module}")
+        warnings = [line for line in result.stdout.splitlines() if "warning:" in line]
+        if module == "Challenge":
+            need(len(warnings) == len(load("comparator.json")["theorem_names"]) and all("declaration uses " in line and "sorry" in line
+                                           for line in warnings), result.stdout)
+            print("Challenge contains intentional placeholders outside the proof graph.")
+        else:
+            need(not warnings, result.stdout)
+
+
+def arguments(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
+    parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
+    parser.add_argument("--lake-comparator", action="store_true",
+                        help="Also run the Linux Lake comparator command (requires bubblewrap)")
+
+
+def verify(opts: argparse.Namespace) -> None:
+    snapshot = inputs()
+    audit = load("audit.json")
+    config = load("comparator.json")
+    names = inspect(audit, config, snapshot)
+    with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
+        work = Path(tmp).resolve()
+        tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)
+        compile_modules(audit, work, tools["lean"], env)
+        check_axioms.check(names, tools["lean"], work, env)
+        check_comparator.verify(PACKAGE, work, env, tools, audit["additional_theorems"],
+                                opts.lake_comparator)
+    need(inputs() == snapshot, "The Lean inputs changed during verification")
+    print(f"PASS {len(audit['modules'])} fresh builds, {len(names)} axiom reports, "
+          f"{len(config['theorem_names'])} statement comparisons and kernel replay.", flush=True)
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--mathlib", type=Path, default=LEAN / ".lake/packages/mathlib")
-    cli.add_argument("--packages", type=Path, help="Directory of Mathlib's dependency checkouts")
-    cli.add_argument("--lean-bin", type=Path, help="Directory containing lean and leanchecker")
-    cli.add_argument("--tmp", type=Path, help="Existing temporary parent directory")
-    cli.add_argument("--verbose", action="store_true")
-    cli.add_argument("--sources-only", action="store_true", help="Check files only, without invoking Lean")
-    run(cli.parse_args())
+    arguments(cli)
+    verify(cli.parse_args())

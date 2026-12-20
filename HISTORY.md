@@ -1,5 +1,11 @@
 # Version history
 
+## Repository release v1.1.0 · 20 December 2026
+
+Added formal proofs of nonattainment, the description of extremizing sequences, the terminal-block estimate, the numerical threshold at unit rho, the example capacity test and the side-information result with one joint constraint. The four-letter counterexample now has its own comparison. The specification and solution are checked independently in Lean 4.35.0. There are nine comparisons and 82 axiom reports.
+
+The eight-page revision explains the three losses, the endpoint correction and the distribution of retained mass across rows. The finite-alphabet expansion (3.2) remains a paper result. Both the TeX archive and the Lean proof exports are rebuilt in continuous integration.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Specify the block size, zero padding, smoothing convention and sharpness for finite sources. Distinguish the formal optimum from the paper proof of nonattainment. The manuscript and proof sources are unchanged from v1.0.0.

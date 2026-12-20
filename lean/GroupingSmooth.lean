@@ -1,8 +1,11 @@
-import GroupingBound
-import Mathlib.Analysis.Convex.SpecificFunctions.Pow
-import Mathlib.Data.Prod.Lex
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
 
+public import GroupingBound
+public import Mathlib.Analysis.Convex.SpecificFunctions.Pow
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+
+@[expose] public section
 /-!
 A finite mass-constrained minimum for the smooth Rényi power.
 The proof packs the largest available capacity first, using a two-variable
@@ -245,10 +248,11 @@ theorem retain_rows {p : Cell n B → ℝ} (hp : ∀ x, 0 ≤ p x) (ho : Antiton
   rfl
 
 
-private lemma cells_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+/-- On a sorted array the additive term can be reduced to its first row. -/
+theorem cells_first (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
     (q : Cell n B → ℝ) (hq : ∀ x, 0 ≤ q x) (ho : Antitone q) :
     (∑ i, (rows q i)^(1/d))^d ≤
-      (∑ x, q x) + constantOf d (factor B d) * (∑ x, (q x)^(1/d))^d := by
+      rows q ⟨0, hn⟩ + constantOf d (factor B d) * (∑ x, (q x)^(1/d))^d := by
   let w (i : ℕ) (j : Fin B) := if hi : i < n then q (toLex (⟨i,hi⟩,j)) else 0
   have hw (i : ℕ) (j : Fin B) : 0 ≤ w i j := by
     unfold w; split
@@ -260,12 +264,20 @@ private lemma cells_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
       exact ho (Prod.Lex.toLex_le_toLex.mpr (Or.inl (show (⟨i,hi⟩ : Fin n) < ⟨i+1,hi'⟩ from
         Fin.mk_lt_mk.mpr (Nat.lt_succ_self i))))
     · simpa [w,hi'] using hw i j
-  have H := grouped_bound hB hd hn w hw hs
+  have H := grouped_first hB hd w hw hs
   rw [← Fin.sum_univ_eq_sum_range (fun i => (∑ j, w i j)^(1/d)),
-      ← Fin.sum_univ_eq_sum_range (fun i => ∑ j, w i j),
       ← Fin.sum_univ_eq_sum_range (fun i => ∑ j, (w i j)^(1/d))] at H
-  rw [← sum_cells q, ← sum_cells (fun x => (q x)^(1/d))]
-  simpa only [w,Fin.isLt,dite_eq_left,Fin.eta,rows] using H
+  rw [← sum_cells (fun x => (q x)^(1/d))]
+  simpa only [w,Fin.isLt,hn,dite_true,Fin.eta,rows] using H
+
+private lemma cells_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+    (q : Cell n B → ℝ) (hq : ∀ x, 0 ≤ q x) (ho : Antitone q) :
+    (∑ i, (rows q i)^(1/d))^d ≤
+      (∑ x, q x) + constantOf d (factor B d) * (∑ x, (q x)^(1/d))^d := by
+  refine (cells_first hB hd hn q hq ho).trans (add_le_add ?_ le_rfl)
+  rw [← sum_cells q]
+  exact single_le_sum (f := rows q) (fun i _ => sum_nonneg fun j _ => hq _)
+    (mem_univ (⟨0, hn⟩ : Fin n))
 
 /-- For arbitrary retained mass s (in particular s = 1 - ε), the optimal
 array coefficient gives the same upper bound for the true smoothed minima. -/

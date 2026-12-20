@@ -1,14 +1,17 @@
-import GroupingSpec
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.Analysis.MeanInequalities
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Fin.VecNotation
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
 
+public import GroupingSpec
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.Analysis.MeanInequalities
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-!
 For every real d > 1 this gives the grouped power inequality with the
 optimal coefficient. The letters q are the retained subprobabilities,
@@ -33,11 +36,11 @@ lemma factor_bounds (hB : 0 < B) (hd : 1 < d) :
   exact (Real.rpow_le_rpow_of_exponent_le hb
       (show 1/d ≤ 1 by rw [div_le_iff₀ hd0]; linarith)).trans_eq (Real.rpow_one _)
 
-private lemma norm_nonneg {f : Fin B → ℝ} (hf : ∀ i, 0 ≤ f i) :
+lemma norm_nonneg {f : Fin B → ℝ} (hf : ∀ i, 0 ≤ f i) :
     0 ≤ blockNorm d f :=
   Real.rpow_nonneg (sum_nonneg fun i _ => Real.rpow_nonneg (hf i) d) _
 
-private lemma norm_sum_le {f : Fin B → ℝ} (hd : 1 < d) (hf : ∀ i, 0 ≤ f i) :
+lemma norm_sum_le {f : Fin B → ℝ} (hd : 1 < d) (hf : ∀ i, 0 ≤ f i) :
     blockNorm d f ≤ ∑ i, f i := by
   have hd0 : 0 < d := by linarith
   have aux (s : Finset (Fin B)) : (∑ i ∈ s, f i ^ d) ≤ (∑ i ∈ s, f i)^d := by
@@ -129,12 +132,11 @@ private theorem telescope (r : ℕ → ℝ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [sum_range_succ,ih]; ring
 
-theorem grouped_norm_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+theorem grouped_norm_linear (hB : 0 < B) (hd : 1 < d)
     (u : ℕ → Fin B → ℝ) (hu : ∀ i j, 0 ≤ u i j)
     (hs : ∀ i < n, ∃ m : ℝ, 0 ≤ m ∧ (∀ j, m ≤ u i j) ∧ ∀ j, u (i+1) j ≤ m) :
-    (∑ i ∈ range n, blockNorm d (u i)) ^ d ≤
-      (∑ i ∈ range n, ∑ j, (u i j)^d) +
-        constantOf d (factor B d) * (∑ i ∈ range n, ∑ j, u i j)^d := by
+    ∑ i ∈ range n, blockNorm d (u i) ≤
+      factor B d * (∑ i ∈ range n, ∑ j, u i j) + (1 - factor B d) * blockNorm d (u 0) := by
   let k := factor B d
   let r := fun i => blockNorm d (u i)
   have hr (i) : 0 ≤ r i := norm_nonneg (hu i)
@@ -150,6 +152,20 @@ theorem grouped_norm_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
     have hf := mul_le_mul_of_nonneg_left (sub_le_self (r 0) (hr n))
       (show 0 ≤ 1-k from sub_nonneg.mpr hk')
     linarith only [hf,hh]
+  exact hfin
+
+/-- The first block alone suffices in the additive term. -/
+theorem grouped_norm_first (hB : 0 < B) (hd : 1 < d)
+    (u : ℕ → Fin B → ℝ) (hu : ∀ i j, 0 ≤ u i j)
+    (hs : ∀ i < n, ∃ m : ℝ, 0 ≤ m ∧ (∀ j, m ≤ u i j) ∧ ∀ j, u (i+1) j ≤ m) :
+    (∑ i ∈ range n, blockNorm d (u i)) ^ d ≤
+      (∑ j, (u 0 j)^d) +
+        constantOf d (factor B d) * (∑ i ∈ range n, ∑ j, u i j)^d := by
+  let k := factor B d
+  let r := fun i => blockNorm d (u i)
+  have hr (i) : 0 ≤ r i := norm_nonneg (hu i)
+  obtain ⟨hk,hk'⟩ := factor_bounds hB hd
+  have hfin := grouped_norm_linear hB hd u hu hs
   have hd0 : 0 < d := by linarith
   refine (Real.rpow_le_rpow (sum_nonneg fun i _ => hr i) hfin hd0.le).trans ?_
   refine (scalar_bound hd hk hk' (sum_nonneg fun i _ => sum_nonneg fun j _ =>
@@ -159,17 +175,27 @@ theorem grouped_norm_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
   have heq : r 0 ^ d = ∑ j, u 0 j ^ d := by
     unfold r blockNorm
     rw [one_div, Real.rpow_inv_rpow (hpow 0) hd0.ne']
-  rw [heq]
+  exact heq.le
+
+theorem grouped_norm_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+    (u : ℕ → Fin B → ℝ) (hu : ∀ i j, 0 ≤ u i j)
+    (hs : ∀ i < n, ∃ m : ℝ, 0 ≤ m ∧ (∀ j, m ≤ u i j) ∧ ∀ j, u (i+1) j ≤ m) :
+    (∑ i ∈ range n, blockNorm d (u i)) ^ d ≤
+      (∑ i ∈ range n, ∑ j, (u i j)^d) +
+        constantOf d (factor B d) * (∑ i ∈ range n, ∑ j, u i j)^d := by
+  have hpow (i) : 0 ≤ ∑ j, u i j ^ d :=
+    sum_nonneg fun j _ => Real.rpow_nonneg (hu i j) _
+  refine (grouped_norm_first hB hd u hu hs).trans (add_le_add ?_ le_rfl)
   exact single_le_sum (f := fun i => ∑ j, u i j ^ d) (fun i _ => hpow i)
     (mem_range.mpr hn)
 
 /-- Power form of the grouped inequality, applied to subprobabilities
 in consecutive blocks. The final extra row can be taken identically zero. -/
-theorem grouped_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+theorem grouped_first (hB : 0 < B) (hd : 1 < d)
     (p : ℕ → Fin B → ℝ) (hp : ∀ i j, 0 ≤ p i j)
     (hs : ∀ i < n, ∀ j k, p (i+1) k ≤ p i j) :
     (∑ i ∈ range n, (∑ j, p i j) ^ (1/d)) ^ d ≤
-      (∑ i ∈ range n, ∑ j, p i j) + constantOf d (factor B d) *
+      (∑ j, p 0 j) + constantOf d (factor B d) *
         (∑ i ∈ range n, ∑ j, p i j ^ (1/d)) ^ d := by
   have hd0 : 0 < d := by linarith
   let u := fun i j => p i j ^ (1/d)
@@ -184,8 +210,18 @@ theorem grouped_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
   have heq (i j) : u i j ^ d = p i j := by
     unfold u
     rw [one_div, Real.rpow_inv_rpow (hp i j) hd0.ne']
-  have h := grouped_norm_bound hB hd hn u hu hsort
+  have h := grouped_norm_first hB hd u hu hsort
   simp only [blockNorm, heq] at h
   exact h
+
+theorem grouped_bound (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+    (p : ℕ → Fin B → ℝ) (hp : ∀ i j, 0 ≤ p i j)
+    (hs : ∀ i < n, ∀ j k, p (i+1) k ≤ p i j) :
+    (∑ i ∈ range n, (∑ j, p i j) ^ (1/d)) ^ d ≤
+      (∑ i ∈ range n, ∑ j, p i j) + constantOf d (factor B d) *
+        (∑ i ∈ range n, ∑ j, p i j ^ (1/d)) ^ d := by
+  refine (grouped_first hB hd p hp hs).trans (add_le_add ?_ le_rfl)
+  exact single_le_sum (f := fun i => ∑ j, p i j)
+    (fun i _ => sum_nonneg fun j _ => hp i j) (mem_range.mpr hn)
 
 end EntropyGrouping

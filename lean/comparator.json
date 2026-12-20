@@ -3,7 +3,14 @@
   "solution_module": "Solution",
   "theorem_names": [
     "SmoothGroupingClaim.optimum",
-    "SmoothGroupingClaim.criterion86"
+    "SmoothGroupingClaim.criterion86",
+    "SmoothGroupingClaim.nonattainment",
+    "SmoothGroupingClaim.thresholdOne",
+    "SmoothGroupingClaim.fourLetters",
+    "SmoothGroupingClaim.extremizing",
+    "SmoothGroupingClaim.finiteTail",
+    "SmoothGroupingClaim.exampleFit",
+    "SmoothGroupingClaim.conditional"
   ],
   "definition_names": [],
   "permitted_axioms": [

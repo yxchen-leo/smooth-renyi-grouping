@@ -1,0 +1,248 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Analysis.MeanInequalitiesPow",
+        "Mathlib.Basic.Real.ConjExponents",
+        "Mathlib.Order.Prod.Lex.Basic",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Topology.Bases"
+      ]
+    },
+    {
+      "module": "GroupingSpec",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Analysis.MeanInequalitiesPow",
+        "Mathlib.Basic.Real.ConjExponents",
+        "Mathlib.Order.Prod.Lex.Basic",
+        "Mathlib.Algebra.BigOperators.Fin"
+      ]
+    },
+    {
+      "module": "Grouping",
+      "imports": [
+        "GroupingSpec",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "GroupingBound",
+      "imports": [
+        "GroupingSpec",
+        "Mathlib.Analysis.MeanInequalitiesPow",
+        "Mathlib.Analysis.MeanInequalities",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "GroupingJointSpec",
+      "imports": [
+        "GroupingSpec"
+      ]
+    },
+    {
+      "module": "GroupingFacts",
+      "imports": [
+        "GroupingBound"
+      ]
+    },
+    {
+      "module": "GroupingSharp",
+      "imports": [
+        "GroupingBound",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Continuity"
+      ]
+    },
+    {
+      "module": "GroupingSmooth",
+      "imports": [
+        "GroupingBound",
+        "Mathlib.Analysis.Convex.SpecificFunctions.Pow",
+        "Mathlib.Order.Prod.Lex.Basic",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Sigma"
+      ]
+    },
+    {
+      "module": "GroupingFixed",
+      "imports": [
+        "GroupingSmooth",
+        "GroupingSharp"
+      ]
+    },
+    {
+      "module": "GroupingEntropy",
+      "imports": [
+        "GroupingFixed",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base"
+      ]
+    },
+    {
+      "module": "GroupingOptimal",
+      "imports": [
+        "GroupingEntropy"
+      ]
+    },
+    {
+      "module": "GroupingRho",
+      "imports": [
+        "GroupingEntropy"
+      ]
+    },
+    {
+      "module": "GroupingStrict",
+      "imports": [
+        "GroupingOptimal"
+      ]
+    },
+    {
+      "module": "GroupingJoint",
+      "imports": [
+        "GroupingJointSpec",
+        "GroupingStrict"
+      ]
+    },
+    {
+      "module": "GroupingPeak",
+      "imports": [
+        "GroupingStrict",
+        "Mathlib.Topology.Bases"
+      ]
+    },
+    {
+      "module": "GroupingLoss",
+      "imports": [
+        "GroupingPeak",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Instances.Real.Lemmas",
+        "Mathlib.Tactic.FunProp"
+      ]
+    },
+    {
+      "module": "GroupingArrays",
+      "imports": [
+        "GroupingFacts",
+        "GroupingLoss"
+      ]
+    },
+    {
+      "module": "GroupingRaw",
+      "imports": [
+        "GroupingArrays"
+      ]
+    },
+    {
+      "module": "GroupingGain",
+      "imports": [
+        "GroupingRaw"
+      ]
+    },
+    {
+      "module": "SmoothGrouping",
+      "imports": [
+        "Grouping",
+        "GroupingJoint",
+        "GroupingGain",
+        "GroupingRho"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "SmoothGrouping"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "EntropyGrouping.law",
+    "EntropyGrouping.group_size",
+    "EntropyGrouping.violates_86",
+    "EntropyGrouping.stats_mem",
+    "EntropyGrouping.extremizing_iff",
+    "EntropyGrouping.factor_bounds",
+    "EntropyGrouping.norm_nonneg",
+    "EntropyGrouping.norm_sum_le",
+    "EntropyGrouping.norm_const",
+    "EntropyGrouping.two_blocks",
+    "EntropyGrouping.scalar_bound",
+    "EntropyGrouping.grouped_norm_linear",
+    "EntropyGrouping.grouped_norm_first",
+    "EntropyGrouping.grouped_norm_bound",
+    "EntropyGrouping.grouped_first",
+    "EntropyGrouping.grouped_bound",
+    "EntropyGrouping.exponentiate_entropy",
+    "EntropyGrouping.equation_iff_smooth",
+    "EntropyGrouping.equation_86_iff",
+    "EntropyGrouping.norm_power",
+    "EntropyGrouping.entry_le_norm",
+    "EntropyGrouping.mass_le_norm",
+    "EntropyGrouping.order_separates",
+    "EntropyGrouping.order_drop",
+    "EntropyGrouping.order_second",
+    "EntropyGrouping.power_upper",
+    "EntropyGrouping.smooth_implies_arrays",
+    "EntropyGrouping.smooth_iff_arrays",
+    "EntropyGrouping.smooth_least_coefficient",
+    "EntropyGrouping.smooth_criterion",
+    "EntropyGrouping.endGain_nonneg",
+    "EntropyGrouping.gain_block",
+    "EntropyGrouping.gain_rows",
+    "EntropyGrouping.finite_tail",
+    "EntropyGrouping.joint_bddBelow",
+    "EntropyGrouping.joint_single",
+    "EntropyGrouping.joint_compare",
+    "EntropyGrouping.joint_upper",
+    "EntropyGrouping.joint_least",
+    "EntropyGrouping.compact_stats",
+    "EntropyGrouping.stats_eq_iff",
+    "EntropyGrouping.stats_limit_iff",
+    "EntropyGrouping.entropy_iff_smooth",
+    "EntropyGrouping.entropy_least",
+    "EntropyGrouping.bestFirst_spec",
+    "EntropyGrouping.scalar_unique",
+    "EntropyGrouping.rootMass_pos",
+    "EntropyGrouping.normalized_order",
+    "EntropyGrouping.ratio_eq",
+    "EntropyGrouping.retained_extremizing_iff",
+    "EntropyGrouping.threshold_one",
+    "EntropyGrouping.fits_example",
+    "EntropyGrouping.works_upper",
+    "EntropyGrouping.necessary",
+    "EntropyGrouping.least_coefficient",
+    "EntropyGrouping.works_iff",
+    "EntropyGrouping.criterion",
+    "EntropyGrouping.retain_bounds",
+    "EntropyGrouping.retain_antitone",
+    "EntropyGrouping.retain_minimizes",
+    "EntropyGrouping.sum_retain",
+    "EntropyGrouping.smooth_isLeast",
+    "EntropyGrouping.rows_antitone",
+    "EntropyGrouping.sum_cells",
+    "EntropyGrouping.before_cell",
+    "EntropyGrouping.retain_rows",
+    "EntropyGrouping.cells_first",
+    "EntropyGrouping.grouped_smooth",
+    "EntropyGrouping.probability_bound",
+    "EntropyGrouping.constant_pos",
+    "EntropyGrouping.cells_strict",
+    "EntropyGrouping.smooth_strict",
+    "EntropyGrouping.entropy_strict"
+  ]
+}

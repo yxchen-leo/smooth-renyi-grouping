@@ -1,9 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.Basic.Real.ConjExponents
-import Mathlib.Data.Prod.Lex
-import Mathlib.Algebra.BigOperators.Fin
+module
 
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.Basic.Real.ConjExponents
+public import Mathlib.Order.Prod.Lex.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+
+@[expose] public section
 /-! The problem in the log and infimum normalization, with no proof imports. -/
 open Finset
 noncomputable section
@@ -40,6 +43,15 @@ def EntropyWorks (B : ℕ) (ρ ε c : ℝ) : Prop :=
   ∀ n : ℕ, 0 < n → ∀ p : Cell n B → ℝ, (∀ x, 0 ≤ p x) → Antitone p → (∑ x, p x) = 1 →
     (2:ℝ)^(ρ * smoothedEntropy (1/(1+ρ)) ε (rows p)) ≤
       1-ε + c * (2:ℝ)^(ρ * smoothedEntropy (1/(1+ρ)) ε p)
+
+def P : Fin 4 → ℝ :=
+  ![531441/531444, 1/531444, 1/531444, 1/531444]
+
+def Z (j : Fin 2) : ℝ :=
+  ∑ i : Fin 4, if (i.val / 3 = j.val) then P i else 0
+
+def renyi {n : ℕ} (a : ℝ) (p : Fin n → ℝ) : ℝ :=
+  (1 - a)⁻¹ * Real.logb 2 (∑ i, (p i)^a)
 
 end EntropyGrouping
 end

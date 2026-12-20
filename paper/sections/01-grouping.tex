@@ -8,7 +8,7 @@ probability vector, so
  (G_Bp)_j=\sum_{i=(j-1)B+1}^{jB}p_i .
 \]
 This prescribed map arises in the soft guessing problem of Saito
-and Joudeh \cite{SJ}. Our object is the cost of this map. A different
+and Joudeh \cite{SJ}. A different
 question is to choose the map to optimize the entropy of a given
 number of output symbols, as in the majorization bounds of
 Sason \cite{Sason}.
@@ -30,7 +30,8 @@ The order on vectors in these formulas is coordinatewise. The retained
 mass is positive, and compactness gives each minimum. We will also
 use the power expression at zero mass without taking its logarithm.
 
-For $B=\lfloor 2^D\rfloor=2$, Saito and Joudeh prove
+In the guessing problem the distortion threshold $D$ specifies the
+group size $B=\lfloor 2^D\rfloor$. For $B=2$, Saito and Joudeh prove
 \begin{equation}\label{eq:86}
  F_\eps(G_Bp)\le s+(2/B)^\rho F_\eps(p)
 \end{equation}
@@ -62,8 +63,11 @@ as $h$ increases from zero to one. At $\rho=1$ we get
 $C_{B,1}=1/(2\sqrt B-1)$, and the threshold is
 $B\le 6+4\sqrt2$, or $B\le11$ for integer $B$.
 
+The failure of \eqref{eq:condition} at $B=3$ and $\rho=5$ can
+already be seen on an alphabet just large enough for a second group.
+
 \begin{exmp}[Four letters]\label{ex:four}
-Take $D=\log 3$, $\rho=5$, $\eps=0$ and
+Take $D=\log 3$, so that $B=3$, and choose $\rho=5$, $\eps=0$ and
 \[
  p=\frac{(531441,1,1,1)}{531444},\qquad
  G_3p=\frac{(531443,1)}{531444}.
@@ -77,8 +81,18 @@ Thus the extended inequality fails. The example uses $B=3$ and leaves
 the stated range of Proposition~3 in \cite{SJ} intact.
 \end{exmp}
 
-The proof below uses a loss at the boundary between adjacent blocks.
-Its size also determines the form of all sequences approaching equality.
-Section~\ref{sec:finite} computes the leading loss when the original
-alphabet is bounded. In particular, fixing a positive smoothing error
-changes the exponent of that loss.
+\head{Organization}
+In Section~\ref{sec:blocks} we first truncate the ordered probabilities.
+A comparison between consecutive blocks then reduces the problem to
+maximizing a function of one variable. Three nonnegative terms measure
+how far a source falls short of the maximum. We use them to identify
+all extremizing sequences and, in Section~\ref{sec:finite}, to
+quantify the deficit under an alphabet bound. Section~\ref{sec:side}
+applies the block estimate separately at each value of the side
+information. Section~\ref{sec:verification} describes the formal proofs.
+
+\head{Conventions and notation}
+Throughout, $I_j=\{(j-1)B+1,\dots,jB\}$, $k=B^{-h}$ and
+$x_+=\max(x,0)$. We use zero padding, including in the final block.
+A decreasing sequence may have ties. We keep the retained masses
+unnormalized.

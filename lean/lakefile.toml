@@ -1,15 +1,15 @@
 name = "SmoothGroupingPaper"
-version = "1.0.0"
+version = "1.1.0"
 defaultTargets = ["Solution", "Audit"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "SmoothGrouping"
-roots = ["GroupingSpec", "Grouping", "GroupingBound", "GroupingSharp", "GroupingSmooth", "GroupingFixed", "GroupingEntropy", "GroupingOptimal", "SmoothGrouping"]
+roots = ["GroupingSpec", "Grouping", "GroupingBound", "GroupingJointSpec", "GroupingFacts", "GroupingSharp", "GroupingSmooth", "GroupingFixed", "GroupingEntropy", "GroupingOptimal", "GroupingRho", "GroupingStrict", "GroupingJoint", "GroupingPeak", "GroupingLoss", "GroupingArrays", "GroupingRaw", "GroupingGain", "SmoothGrouping"]
 
 [[lean_lib]]
 name = "Challenge"

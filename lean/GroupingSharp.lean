@@ -1,6 +1,9 @@
-import GroupingBound
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+module
 
+public import GroupingBound
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+
+@[expose] public section
 /-!
 Sharpness for the power inequality on every rectangular array of decreasing
 nonnegative masses. Both the coefficient and the family are homogeneous.

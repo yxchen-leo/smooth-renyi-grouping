@@ -1,44 +1,53 @@
-"""Check published file hashes, Lean source inventory and basic PDF integrity."""
-from pathlib import Path, PurePosixPath
+"""Check a versioned repository against its SHA-256 inventory."""
+from __future__ import annotations
+
 import hashlib
 import json
+from pathlib import Path, PurePosixPath
 import re
+import subprocess
 
-from check_lean import ROOT, source_check
+ROOT = Path(__file__).resolve().parents[1]
+SUMS = "verification/SHA256SUMS"
+MANIFEST = "verification/manifest.json"
 
 
-def main():
-    recorded = set()
-    for line in (ROOT / "verification/SHA256SUMS").read_text(encoding="utf-8").splitlines():
-        digest, path = line.split("  ", 1)
-        rel = PurePosixPath(path)
-        if rel.is_absolute() or ".." in rel.parts or path in recorded:
-            raise SystemExit("Unexpected path " + path)
-        f = ROOT / rel
-        if not f.resolve().is_relative_to(ROOT) or f.is_symlink() or not f.is_file():
-            raise SystemExit("Missing or unsafe file " + path)
-        if hashlib.sha256(f.read_bytes()).hexdigest() != digest:
-            raise SystemExit("Digest mismatch " + path)
-        recorded.add(path)
-    meta = json.loads((ROOT / "verification/manifest.json").read_bytes())
-    pdf = (ROOT / meta["paper"]).read_bytes()
-    if not pdf.startswith(b"%PDF-") or not pdf.rstrip().endswith(b"%%EOF"):
-        raise SystemExit("PDF envelope invalid")
-    if not {"README.md", "CITATION.cff", "lean/Solution.lean", "lean/Audit.lean",
-            "paper/main.tex", "verification/manifest.json", meta["paper"]} <= recorded:
-        raise SystemExit("Incomplete release list")
-    for p in (ROOT / "paper").rglob("*.tex"):
-        if p.relative_to(ROOT).as_posix() not in recorded:
-            raise SystemExit("Unlisted TeX file " + p.name)
-        for ref in re.findall(r"\\input\{([^}]+)\}", p.read_text(encoding="utf-8")):
-            if "paper/" + ref.removesuffix(".tex") + ".tex" not in recorded:
-                raise SystemExit("Missing TeX input " + ref)
-    upstream = source_check()
-    config = json.loads((ROOT / "lean/replay.json").read_bytes())
-    if len(upstream) != meta["upstream_modules"] or len(config["modules"]) != meta["local_modules"]:
-        raise SystemExit("Module count mismatch")
-    print("PASS", len(recorded), "SHA-256 digests, PDF envelope, TeX inputs and Lean sources")
+def need(condition: bool, detail: str) -> None:
+    if not condition:
+        raise SystemExit(detail)
+
+
+def verify() -> None:
+    rows = (ROOT / SUMS).read_text("utf-8").splitlines()
+    inventory = {}
+    for line in rows:
+        match = re.fullmatch(r"([0-9a-f]{64})  ([A-Za-z0-9_./-]+)", line)
+        need(match is not None, f"Malformed checksum entry {line!r}")
+        digest, name = match.groups()
+        path = ROOT / name
+        need(name not in inventory and name != SUMS and name == PurePosixPath(name).as_posix()
+             and ".." not in PurePosixPath(name).parts and not path.is_symlink()
+             and path.resolve().is_relative_to(ROOT) and path.is_file(),
+             f"Unexpected or missing file {name}")
+        need(hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Changed file {name}")
+        inventory[name] = digest
+    need(MANIFEST in inventory, "Missing verification manifest")
+    data = json.loads((ROOT / MANIFEST).read_text("utf-8"))
+    need(data["sha256"] == {k: v for k, v in inventory.items() if k != MANIFEST},
+         "Manifest and checksum file disagree")
+    needed = {"lean/Challenge.lean", "lean/Solution.lean", "lean/lean-toolchain",
+              "lean/lake-manifest.json", "lean/comparator.json", "lean/audit.json",
+              "verification/lean.log", "verification/paper.log", "verification/computations.log",
+              "formalization.yaml", "paper/main.tex", "output/pdf/SmoothGrouping.pdf", "LICENSE", "NOTICE"}
+    need(needed <= set(inventory), "Incomplete release")
+    if (ROOT / ".git").exists():
+        result = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True,
+                                check=True)
+        tracked = set(result.stdout.decode("utf-8").strip("\0").split("\0"))
+        need(tracked == set(inventory) | {SUMS},
+             f"Difference from Git file set {sorted(tracked ^ (set(inventory) | {SUMS}))}")
+    print(f"PASS {len(inventory)} SHA-256 entries and manifest")
 
 
 if __name__ == "__main__":
-    main()
+    verify()

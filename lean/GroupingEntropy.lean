@@ -1,6 +1,9 @@
-import GroupingFixed
-import Mathlib.Analysis.SpecialFunctions.Log.Base
+module
 
+public import GroupingFixed
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+
+@[expose] public section
 /-!
 The logarithmic definition (19) and the comparison (86) in
 Saito and Joudeh, arXiv:2510.09015v1, for a fixed error rate.

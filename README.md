@@ -1,6 +1,6 @@
 # Sharp constants for grouping smooth Rényi entropy
 
-**Chen Yanxi** · Research paper and companion software · Repository v1.0.1 · 7 pages · 18 December 2026
+**Chen Yanxi** · Research paper and companion software · Repository v1.1.0 · 8 pages · 20 December 2026
 
 [Read the paper](output/pdf/SmoothGrouping.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/smooth-renyi-grouping/releases) · [BibTeX](citation.bib)
 
@@ -19,25 +19,25 @@ For $B>1$ the loss incurred by limiting the input alphabet to $N$ letters has a 
 
 ## What has been checked
 
-**Lean 4.34.1** covers Theorem 1.1 on the optimal coefficient and validity threshold, and Example 1.2.
+Lean 4.35.0 proves the sharp bound, strictness on every finite source, the validity threshold, the four-letter violation and the characterization of sequences approaching equality for retained arrays. The conditional version has a single error budget across the values of the side information.
 
-Lean handles finite arrays padded to whole blocks. The strict nonattainment clause, extremizing sequences, the finite-alphabet asymptotic and the extension to side information are proved in the manuscript.
+For Theorem 3.1, Lean proves the finite tail bound (3.3). The asymptotic formula (3.2) has a paper proof. The size test in Example 3.2 is formalized, and a [separate computation](computations/README.md) evaluates that family.
 
-See the [theorem map](docs/theorem-map.md) for all 11 audited declarations, the [proof outline](docs/proof-outline.md) for the paper argument and the [verification record](verification/README.md) for the tests and their limits.
+See the [theorem map](docs/theorem-map.md) for the nine independently compared statements and 73 supporting declarations, the [proof outline](docs/proof-outline.md) for the argument, and the [verification record](verification/README.md) for replay and build results.
 
 ## Reproduce the checks
 
-From a checkout with Python 3.10 or later, run
+From the root of a clean checkout, use Python 3.10 or later.
 
 ```sh
 python -B scripts/verify_all.py --quick
 ```
 
-This verifies the recorded digests, source inventory, finite computations and TeX archive. For the Lean rebuild, fresh kernel replay and PDF build, follow [the full instructions](docs/reproducibility.md). The automated GitHub workflow runs the quick checks only.
+This checks the inventory and finite calculations and creates the source archive. For the full Lean and TeX runs, see the [instructions](docs/reproducibility.md). [Continuous integration](.github/workflows/verify.yml) builds the manuscript and the proofs in separate jobs.
 
 ## Attribution and citation
 
-Saito and Joudeh proved the two-symbol case. Koga supplied the majorization formula. Kuzuoka introduced the conditional convention used in Section 4.
+Saito and Joudeh proved the case of blocks of two. Koga supplied the majorization formula. Kuzuoka introduced the conditional convention used in Section 4.
 
 This is an author release with extensive AI assistance. See [contributions and prior work](docs/contributions.md), [version history](HISTORY.md) and [Lean metadata](formalization.yaml). No independent peer review or priority determination is claimed.
 

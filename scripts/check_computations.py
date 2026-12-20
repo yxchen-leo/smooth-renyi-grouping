@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 
-def check():
+def verify():
     where = Path(__file__).resolve().parents[1] / "computations"
     cmd = [sys.executable, "-I", "-B", "-c",
            "import runpy,sys;sys.path.insert(0,'.');runpy.run_path('check.py',run_name='__main__')"]
@@ -17,8 +17,8 @@ def check():
     if not got or got != wanted:
         raise SystemExit("\n".join(difflib.unified_diff(wanted, got, "expected", "actual")))
     print("\n".join(got))
-    print("PASS computation output agrees with the checked-in values")
+    print("PASS exact checks and numerical examples")
 
 
 if __name__ == "__main__":
-    check()
+    verify()

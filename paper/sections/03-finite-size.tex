@@ -1,12 +1,18 @@
 \section{The loss for a bounded alphabet}\label{sec:finite}
 
-In this section $B>1$. Let $C_N$ denote the maximum of $\mathcal R(p)$
-over the decreasing probability vectors on at most $N$ letters, for
-fixed $B,\rho,\eps$. The bound on the alphabet applies \emph{before}
-truncation. This distinction will account for two different scales.
+Theorem~\ref{th:sharp} excludes equality on every finite alphabet.
+We now quantify the resulting deficit for $B>1$. With $B,\rho,\eps$
+fixed and $N\ge1$, let $C_N$ denote the maximum of $\mathcal R(p)$ over decreasing
+probability vectors on at most $N$ letters. The cap applies
+\emph{before} truncation. At positive error some of the $N$
+positions must accommodate the discarded mass.
 The maximum exists by continuity of \eqref{eq:retain} on the closed
 ordered simplex and positivity of $F_\eps(p)$.
 
+A full constant block satisfies $r_j=kL_j$. If the last block
+has only $l$ entries equal to $x>0$ and all other entries zero,
+then $r_j-kL_j=(l^{1/d}-kl)x$. We will need the largest possible
+contribution per unit of $x$ and the correction left in the first block.
 Define
 \begin{equation}\label{eq:gamma}
  \gamma=\max_{0\le l\le B,\ l\in\Z}(l^{1/d}-kl),\qquad
@@ -17,7 +23,8 @@ $l^{1/d}-kl<B^{1/d}-k=k(B-1)$ and the endpoints give zero.
 Thus $c_0>0$.
 
 \begin{thm}[Finite-alphabet asymptotic]\label{th:finite}
-With $a_*$ and $A_*$ as in the proof of Theorem~\ref{th:sharp}, set
+For $B>1$, put $\lambda=(1-k)^{1/(d-1)}$,
+$A_*=k/(1-\lambda^d)$ and $a_*=\lambda A_*$. Set
 \[
  v_N=\begin{cases}
        (1-a_*)/N,&\eps=0,\\[2pt]
@@ -30,24 +37,32 @@ For each fixed error level,
  =dA_*^{d-1}c_0v_N+(1-a_*)v_N^{d-1}
        +o\big(v_N+v_N^{d-1}\big).
 \end{equation}
-In particular, the exponent of $N^{-1}$ in the leading loss is
-$\min(1,\rho)$ at zero error and $\min(1,\rho)/(1+\rho)$ at each
-fixed positive error. When $\rho=1$ both displayed terms contribute
-to the leading constant.
+At zero error the leading deficit has order $N^{-\min(1,\rho)}$.
+At each fixed positive error its order is $N^{-\min(1,\rho)/(1+\rho)}$.
+When $\rho=1$ both terms in \eqref{eq:asymp} contribute to the
+leading constant.
 \end{thm}
 
-The remainder in \eqref{eq:asymp} is relative to the sum of the two
-scales. For $\rho\ne1$ the formula identifies the leading term only.
+The error in \eqref{eq:asymp} is small compared with
+$v_N+v_N^{d-1}$. When $\rho\ne1$, it need not be small compared
+with the smaller summand.
 
 \begin{proof}
-For a decreasing nonnegative vector $w$ beginning at a block boundary,
-the sum of its block norms minus $k$ times its mass is at most
-$\gamma w_1$. To see this, write $w$ as a sum of initial strings of
-ones with coefficients $w_i-w_{i+1}$, using a final zero. The functional
-is subadditive and positively homogeneous. A string of $i$ ones has
-value $l^{1/d}-kl$ with $l$ the remainder of $i$ modulo $B$.
-Applying this bound to the tail after the first block, with $m=u_B$,
-yields
+We first bound the contribution of the tail, then estimate the deficit
+from below and construct sources with the same leading deficit.
+For a decreasing nonnegative vector $w$ starting at a block boundary, put
+\[
+ E(w)=\sum_j\|w_{I_j}\|_d-k\|w\|_1,\qquad
+ w=\sum_{i\ge1}(w_i-w_{i+1})\mathbf1_{\{1,\ldots,i\}} .
+\]
+Here $\mathbf1_{\{1,\ldots,i\}}$ is the vector of $i$ initial ones
+followed by zeros. Its value under $E$ is $l^{1/d}-kl$, where $l$
+is the remainder of $i$ modulo $B$. All full blocks contribute zero.
+By the triangle inequality and additivity of mass for nonnegative
+vectors, $E$ is subadditive and positively homogeneous. Hence
+$E(w)\le\gamma\sum_i(w_i-w_{i+1})=\gamma w_1$.
+With $w=(u_{B+1},u_{B+2},\dots)$ and $m=u_B$ we have
+$R=a+k(1-L_1)+E(w)$ and $w_1\le m$, so
 \begin{equation}\label{eq:tailbound}
  A(a)-R\ge k(L_1-a)-\gamma m .
 \end{equation}
@@ -60,8 +75,9 @@ The estimate
  0\le a-u_1\le\frac{\sum_{i=2}^B u_i^d}{u_1^{d-1}}
    \le (u_2/u_1)^{d-1}\sum_{i=2}^B u_i
 \]
-shows $L_1-a\ge(1-o(1))(B-1)m$. Hence $A(a)-R\ge(c_0-o(1))m$.
-Both $A(a)$ and $R$ tend to $A_*$.
+gives $L_1-a\ge(1-o(1))(B-1)m$. By \eqref{eq:tailbound}
+and \eqref{eq:gamma}, $A(a)-R\ge(c_0-o(1))m$. Both $A(a)$ and
+$R$ tend to $A_*$.
 
 If $\eps=0$, the $N-B$ tail positions have total mass
 $1-L_1\to1-a_*$ and are bounded above by $m$. They give
@@ -80,14 +96,23 @@ $\sum_i u_i^d\to a_*^d$, this gives
  u_i\ge\left(\frac{\eps\sum_\ell u_\ell^d}{sN}\right)^{1/d}
         =(1+o(1))v_N\qquad(i<j).
 \]
-Thus $m\ge(1-o(1))v_N$. Summing $u_i u_i^{d-1}$ for $B<i<j$
-and using $u_j\le u_2\to0$ gives the same lower bound on the tail
-power sum as at zero error. The claimed lower estimate for
-$C_{B,\rho}-C_N$ follows from~\eqref{eq:loss} by the mean value theorem.
+In particular, $m\ge(1-o(1))v_N$. Since $u_j\le u_2\to0$,
+\[
+ \sum_{i>B}u_i^d
+ \ge \sum_{B<i<j}u_i u_i^{d-1}
+ \ge (1-L_1-u_j)(1-o(1))v_N^{d-1}
+ =(1-a_*+o(1))v_N^{d-1}.
+\]
+In both cases the mean value theorem gives
+\[
+ A(a)^d-R^d=(dA_*^{d-1}+o(1))(A(a)-R).
+\]
+Using these estimates in \eqref{eq:loss} and dropping
+$f(a_*)-f(a)\ge0$ gives the required lower bound.
 
 \head{A matching alphabet}
-Choose an $l$ attaining \eqref{eq:gamma}. Take $n$ retained letters
-with $n\equiv l\bmod B$, let $u_1=a_*$ and put
+Let $l$ attain the maximum in \eqref{eq:gamma}. We choose $n$
+retained letters with $n\equiv l\bmod B$ and take $u_1=a_*$ and
 $x=u_2=\cdots=u_n=(1-a_*)/(n-1)$. At zero error take $n$ maximal
 subject to $n\le N$. At positive error put
 \[
@@ -105,31 +130,44 @@ for all sufficiently large $N$. Indeed, this is equivalent to
  \frac{1+(1-a_*)x^{d-1}/a_*^d}{1-n/N}.
 \]
 The left side is at least $(1+\eta_N)^d$, while the right side is
-$1+O(N^{-(d-1)/d})$. Thus the normalized masses $q_i=su_i^d/\sum u_i^d$
+$1+O(N^{-(d-1)/d})$. Thus the retained masses $q_i=su_i^d/\sum u_i^d$
 can be followed by $N-n$ equal probabilities of total mass $\eps$
 without disturbing the order. If $\eps=0$ use zero padding.
 
-All tail blocks are constant except the final partial block. Its
-excess over $k$ times its mass is $\gamma x$, so
+For the last block, indexed by $j$, we have
+$r_j-kL_j=(l^{1/d}-kl)x=\gamma x$ by the choice of $n$.
+Every other block after the first satisfies $r_j=kL_j$. Thus
 \[
- a=a_*+O(x^d),\quad
- R=a+k(1-L_1)+\gamma x=A_*-c_0x+O(x^d),\quad
- \sum_{i>B}u_i^d=(1-a_*)x^{d-1}-(B-1)x^d .
+ \begin{aligned}
+ a&=(a_*^d+(B-1)x^d)^{1/d}=a_*+O(x^d),\\
+ R&=a+k(1-L_1)+\gamma x=A_*-c_0x+O(x^d),\\
+ \sum_{i>B}u_i^d&=(1-a_*)x^{d-1}-(B-1)x^d .
+ \end{aligned}
 \]
 Substitution in \eqref{eq:ratio} gives the reverse estimate
 in \eqref{eq:asymp}.
 \end{proof}
 
+When $\rho=1$, the two contributions to \eqref{eq:asymp}
+have the same order. We illustrate their sum on the explicit
+family just constructed.
+
 \begin{exmp}[The scale change at $B=4$, $\rho=1$]\label{ex:finite}
 Here $k=1/2$, $a_*=1/3$, $A_*=2/3$, $\gamma=1/2$ and $c_0=1$.
-Thus $C_{4,1}=1/3$ and the predicted loss is asymptotic to $2v_N$.
+Thus $C_{4,1}=1/3$, and \eqref{eq:asymp} gives
+$1/3-C_N\sim 2v_N$.
 Use $m$ equal tail entries $x=2/(3m)$ after the leading $1/3$ in
 the normalized vector, with $m$ a multiple of four. The last block
 then has one positive entry. At zero error take $m$ as large as
 possible with $m+1\le N$. At error $1/4$ the last retained probability
-is $3/(m(m+4))$. Choose the largest such multiple satisfying
-$(m+8)^2\le12N+52$, which is exactly the condition that the discarded
-mass fits in the remaining positions. In each case $x/v_N\to1$.
+is $3/(m(m+4))$. With $n=m+1<N$, condition \eqref{eq:append}
+becomes
+\[
+ \frac{1}{4(N-m-1)}\le\frac{3}{m(m+4)}
+ \quad\Longleftrightarrow\quad (m+8)^2\le12N+52.
+\]
+We choose the largest admissible multiple of four. In each case
+$x/v_N\to1$.
 The following values of $(1/3-\mathcal R(p))/(2v_N)$ are for these
 explicit inputs, rounded to six places.
 \begin{center}
@@ -143,11 +181,13 @@ $1/4$ & 1.308343 & 1.023841 & 1.001668 & 1.000193\\
 \end{tabular}
 \end{center}
 For instance, at $N=10^4$ the positive-error construction retains
-$337$ letters. The table illustrates the construction and makes
-no assertion that it maximizes the ratio at any fixed $N$.
+$337$ letters. The table reports values for these sources without
+assuming that they maximize the ratio for a fixed $N$.
 \end{exmp}
 
-For completeness, with $B=1$ we have $1-\mathcal R(p)=\sum_i u_i^d$.
-At $\eps=0$ convexity gives exactly $1-C_N=N^{1-d}$ in that case.
-The assumption $B>1$ in Theorem~\ref{th:finite} ensures that the
-distinguished leading mass is bounded away from zero.
+For $B=1$, Proposition~\ref{prop:stable} gives $u_1\to a_*=0$ along
+extremizing sequences. In Theorem~\ref{th:finite} we used $a_*>0$
+to estimate $a-u_1$. At $B=1$ and $\eps=0$ we can compute the
+deficit directly. By convexity, $1-\mathcal R(p)=\sum_i u_i^d
+\ge N^{1-d}$, with equality for the uniform law. Thus
+$1-C_N=N^{1-d}$.

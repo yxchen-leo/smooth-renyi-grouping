@@ -5,27 +5,27 @@ message: Cite the manuscript for the mathematics. Cite this software version for
 title: Sharp constants for grouping smooth Rényi entropy (Lean proofs and replication materials)
 type: software
 authors:
-  - family-names: Chen
-    given-names: Yanxi
-version: 1.0.1
-date-released: '2026-12-18'
-abstract: For each fixed error level, we determine the least coefficient for grouping consecutive symbols of a
-  decreasing source in the exponentiated smooth Rényi entropy. We characterize near equality and compute the
-  leading loss under an input alphabet bound.
+- family-names: Chen
+  given-names: Yanxi
+version: 1.1.0
+date-released: '2026-12-20'
+abstract: For each fixed error level, we determine the least coefficient for grouping consecutive symbols
+  of a decreasing source in the exponentiated smooth Rényi entropy. We characterize near equality and
+  compute the leading loss under an input alphabet bound.
 keywords:
-  - smooth Rényi entropy
-  - guessing
-  - majorization
-  - sharp inequalities
-  - Lean 4
+- smooth Rényi entropy
+- guessing
+- majorization
+- sharp inequalities
+- Lean 4
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/smooth-renyi-grouping
 preferred-citation:
   type: unpublished
   title: Sharp constants for grouping smooth Rényi entropy
   authors:
-    - family-names: Chen
-      given-names: Yanxi
+  - family-names: Chen
+    given-names: Yanxi
   year: 2026
-  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/v1.0.1/output/pdf/SmoothGrouping.pdf
+  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
+  url: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/v1.1.0/output/pdf/SmoothGrouping.pdf

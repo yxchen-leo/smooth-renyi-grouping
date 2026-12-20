@@ -1,26 +1,37 @@
-import Lean
+/-
+Copyright 2026 Chen Yanxi. Licensed under Apache-2.0.
+The comparison uses the public interfaces of Lake.Check in Lean 4.35.0.
+The primitive list follows Lake/CLI/Check.lean in that version.
+-/
+module
 
-/- Read two compiled environments without merging declarations. Compare the
-   kernel types of the named theorems, not their pretty-printed text.
-   The separate fresh replay and axiom checks cover the proof bodies. -/
-open Lean
+import Lake.Check.Compare
+import Lake.Check.Axioms
 
-def declaredType (env : Environment) (n : Name) : IO (List Name × Expr) := do
-  let some (.thmInfo info) := env.find? n
-    | throw (IO.userError s!"missing theorem {n}")
-  return (info.levelParams, info.type)
+open Lean Lake.Check
 
-def main (args : List String) : IO Unit := do
-  initSearchPath (← findSysroot)
-  if args.isEmpty then throw (IO.userError "give the names of theorems to compare")
-  let spec ← importModules #[{ module := `Challenge }] {}
-  let sol ← importModules #[{ module := `Solution }] {}
-  if sol.header.moduleNames.contains `Challenge || spec.header.moduleNames.contains `Solution then
-    throw (IO.userError "interface module leakage")
-  for a in args do
-    let n := a.toName
-    let t ← declaredType spec n
-    let u ← declaredType sol n
-    unless t == u do
-      throw (IO.userError s!"different compiled types for {n}")
-    IO.println s!"MATCH {n}"
+private def primitives : Array Name :=
+  "Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam semiOutParam outParam".splitOn " "
+    |>.toArray.map String.toName
+
+private def legal : Array Name := #[`propext, `Quot.sound, `Classical.choice]
+
+private def loadExport (path : String) : IO LeanExport.ExportedEnv :=
+  IO.FS.withFile path .read fun handle => LeanExport.parseStream (.ofHandle handle)
+
+/-- Read two exports without importing either submission. Only the named theorems
+may change proof terms. All definitions used in their types must match. -/
+public def main (args : List String) : IO Unit := do
+  let source :: answer :: more :: names := args
+    | throw (IO.userError "expected challenge, solution, audit-list and theorem names")
+  if names.isEmpty then throw (IO.userError "empty theorem list")
+  let challenge ← loadExport source
+  let solution ← loadExport answer
+  let targets := names.toArray.map String.toName
+  let audit := (more.splitOn ",").toArray.map String.toName
+  IO.ofExcept <| compareAt challenge solution (targets ++ legal) #[] primitives
+  IO.ofExcept <| checkAxioms solution (targets ++ audit) #[] legal
+  let illegal := (usedAxioms solution).filter (fun pair => !legal.contains pair.1)
+  unless illegal.isEmpty do
+    throw (IO.userError s!"Unexpected axioms {illegal.map Prod.fst}")
+  IO.println s!"Lake.Check matched {targets.size} statements and checked {targets.size + audit.size} theorem dependencies."

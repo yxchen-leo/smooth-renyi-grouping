@@ -1,4 +1,3 @@
-# Adapted from Chen Yanxi, planar-cosine-sums, v1.1.0. Output and timestamp adjusted.
 """Build the manuscript in isolation with Tectonic or XeLaTeX (Python 3.10+)."""
 from __future__ import annotations
 

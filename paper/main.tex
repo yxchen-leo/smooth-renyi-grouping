@@ -4,22 +4,24 @@
   pdfsubject={Information theory},pdfkeywords={smooth Rényi entropy, guessing, majorization, sharp inequalities}}
 \title[Grouping smooth R\'enyi entropy]{Sharp constants for grouping smooth R\'enyi entropy}
 \author{Chen Yanxi}
-\date{December 18, 2026\quad Version 1.0.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{Revised December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 94A17. Secondary 26D15, 94A24}
 \keywords{smooth R\'enyi entropy, guessing, majorization, sharp inequalities}
 \begin{document}
 \begin{abstract}
-For a finite source sorted by decreasing probability, replace
-each consecutive group of $B$ letters by its total mass. We determine
-the least coefficient in an inequality for the exponentiated smooth
-R\'enyi entropy of the grouped source, separately at every smoothing
-level. The result decides when a proposed extension of a soft guessing
-bound is valid. Four letters suffice to disprove the unrestricted
-extension. We characterize all sequences approaching the sharp
-constant and compute the leading loss for a bounded input alphabet.
-A fixed positive smoothing error changes the power of the alphabet
-size in that loss. The same universal coefficient holds for the
-conditional entropy defined by a joint subprobability budget.
+Given a finite source $p$, sort its probabilities in decreasing
+order and sum consecutive groups of $B$ to obtain $G_Bp$.
+Fix $\rho>0$ and put $\alpha=1/(1+\rho)$. For $0\le\eps<1$ let
+$H^\eps_\alpha$ be smooth R\'enyi entropy in bits with retained
+mass $1-\eps$, and set $F_\eps=2^{\rho H^\eps_\alpha}$.
+We determine the least $c$ for which
+$F_\eps(G_Bp)\le 1-\eps+cF_\eps(p)$ at each fixed smoothing level.
+This gives the exact range of a proposed extension of a soft guessing
+bound. A source with four symbols disproves the unrestricted extension.
+We characterize all sequences approaching the optimal coefficient.
+For $B>1$ we also compute the leading deficit on alphabets of bounded
+size and show how its order changes at positive error. The same
+coefficient is optimal with side information and one joint budget.
 \end{abstract}
 \maketitle
 
