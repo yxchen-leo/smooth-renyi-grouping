@@ -1,5 +1,5 @@
 Sharp constants for grouping smooth Rényi entropy
-Lean sources of repository release v1.1.0
+Lean sources of repository release v1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -7,4 +7,4 @@ Version 2.0. The separately linked manuscript is outside this snapshot.
 
 
 Full source and development history
-https://github.com/yxchen-leo/smooth-renyi-grouping/tree/e2d444bb9bface40db266e525e4ec506580ed5ea
+https://github.com/yxchen-leo/smooth-renyi-grouping/tree/cfa890068b687441dd914c19ae1efab235557db4

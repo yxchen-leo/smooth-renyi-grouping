@@ -2,10 +2,10 @@
 version: v0.4
 project:
   name: Sharp constants for grouping smooth Rényi entropy
-  description: Sharp constants for grouping a decreasing finite source in smooth Rényi entropy. The results
-    characterize the exact range of a proposed inequality, give a four-letter counterexample and prove
-    nonattainment, stability, a finite tail bound, an example size criterion and optimality under joint
-    smoothing with side information.
+  description: For each block size and smoothing level we find the optimal coefficient for grouping smooth
+    Rényi entropy. For block sizes greater than one we prove the leading deficit under an input alphabet
+    bound. The loss has different powers of the alphabet size at zero error and at each fixed positive
+    error.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -15,11 +15,11 @@ sources:
 - title: Sharp constants for grouping smooth Rényi entropy
   authors:
   - Chen Yanxi
-  id: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/e2d444bb9bface40db266e525e4ec506580ed5ea/output/pdf/SmoothGrouping.pdf
+  id: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/cfa890068b687441dd914c19ae1efab235557db4/output/pdf/SmoothGrouping.pdf
   type: paper
   relationship: formalizes
-  location: Theorem 1.1, Example 1.2, Proposition 2.2, inequality (3.3), the size condition in Example
-    3.2 and Corollary 4.1.
+  location: Theorem 1.1, Example 1.2, Lemma 2.1, Proposition 2.2, Theorem 3.1, Example 3.2, the singleton-block
+    case at zero error and Corollary 4.1.
   note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
     the formalization and supporting documentation.
 - title: Soft Guessing Under Logarithmic Loss Allowing Errors and Variable-Length Source Coding
@@ -30,22 +30,6 @@ sources:
   type: paper
   relationship: adapts
   note: Equation (86) and the proposed extension beyond groups of size two.
-- title: Characterization of the smooth Rényi entropy using majorization
-  authors:
-  - Hiroki Koga
-  id: https://doi.org/10.1109/ITW.2013.6691332
-  type: paper
-  relationship: background
-  location: Theorem 1, as restated in Saito and Joudeh, Lemma 3, equations (22) to (25).
-  note: Prefix truncation. The Lean proof uses finite mass transfers.
-- title: On the conditional smooth Rényi entropy and its applications in guessing and source coding
-  authors:
-  - Shigeaki Kuzuoka
-  id: https://arxiv.org/abs/1810.09070v2
-  type: paper
-  relationship: adapts
-  location: Equations (1) to (4).
-  note: The conditional smoothing convention with a single joint budget.
 classification:
   arxiv:
   - cs.IT
@@ -64,13 +48,14 @@ automation:
     tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
   notes: The standalone edition used OpenAI Codex (GPT-6). No more specific model identifier is asserted
     for the earlier source notes. AI assistance was extensive in research, proof development, computation,
-    writing and verification. See https://github.com/yxchen-leo/smooth-renyi-grouping/blob/e2d444bb9bface40db266e525e4ec506580ed5ea/docs/contributions.md.
-    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
+    writing and verification. See https://github.com/yxchen-leo/smooth-renyi-grouping/blob/cfa890068b687441dd914c19ae1efab235557db4/docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 and 22 December revisions, formal proofs and verification.
     Earlier credits refer to the corresponding editions.
 status:
-  scope: Nine statements and 73 further declarations cover Theorem 1.1, Example 1.2, Proposition 2.2,
-    inequality (3.3), the size condition in Example 3.2 and Corollary 4.1. The independent statement file
-    is outside the proof closure.
+  scope: Lean proves the sharp inequality, its validity threshold, strictness, a counterexample to the
+    unrestricted extension, stability and the version with side information. It also proves the finite-alphabet
+    asymptotic, the change of power at positive error, the zero-error formula for singleton blocks and
+    the eight rounded entries of Example 3.2. The independent statement file is outside the proof closure.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -141,12 +126,132 @@ status:
     - propext
     - Quot.sound
     - Classical.choice
+  - declaration: EntropyGrouping.slack_decomposition
+    file: lean/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.loss_decomposition
+    file: lean/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.endGain_strict
+    file: lean/LossTerms.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.singleton_max
+    file: lean/Singleton.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.example_constants
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_100
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_10000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_1000000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.zero_100000000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_100
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_10000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_1000000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FourLetterTable.quarter_100000000
+    file: lean/Illustration.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.optimum_attained
+    file: lean/CapDomain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.finite_alphabet_asymptotic
+    file: lean/CapLaw.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.power_law
+    file: lean/CapRates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: EntropyGrouping.FiniteCap.four_letter_limit
+    file: lean/CapRates.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 fidelity:
-  divergences: Lean uses ordered finite arrays of whole blocks. The conversion by zero padding is explained
-    in Section 5. Proposition 2.2 uses retained arrays with at least two blocks after padding. The conditional
-    result uses the power form. In Theorem 3.1 the estimate (3.3) is formalized. The asymptotic formula
-    (3.2), the one-letter-block finite-size remark and the construction leading to the table have paper
-    arguments. Numerical values are computed separately.
+  divergences: Sources use ordered arrays padded with zeros. For an input cap N the sources vanish from
+    zero-based position N onwards before truncation. The compact finite maximum uses N + 2 whole blocks.
+    Section 5 explains the identification with shorter vectors. Proposition 2.2 uses retained arrays after
+    padding. The conditional inequality uses its power form. Example 3.2 concerns the displayed family
+    of trials. The table gives no claim to finite optimality. The two extra numerical checks at N = 10^12
+    are separate Python calculations.
 review:
   status: agent-reviewed
   notes: Agent review of sources and local verification. Human peer review and originality have not been
@@ -191,6 +296,89 @@ alignment:
   - source: Corollary 4.1, optimal coefficient for the power functional with one joint budget
     lean: SmoothGroupingClaim.conditional
     module: lean/Solution.lean
+    status: proved
+  - source: Lemma 2.1 and equation (2.3), exact telescoping for every finite positive block count
+    lean: EntropyGrouping.slack_decomposition
+    module: lean/LossTerms.lean
+    status: proved
+  - source: Proposition 2.2 and equation (2.4), the three nonnegative summands of the exact deficit
+    lean: EntropyGrouping.loss_decomposition
+    module: lean/LossTerms.lean
+    status: proved
+  - source: Section 3, equation (3.1), strict positivity of both the last-block gain and the remaining
+      coefficient for B greater than one
+    lean: EntropyGrouping.endGain_strict
+    module: lean/LossTerms.lean
+    status: proved
+  - source: Section 3, exact maximum for block size one and zero error on at most N letters, including
+      N equal to one
+    lean: EntropyGrouping.singleton_max
+    module: lean/Singleton.lean
+    status: proved
+  - source: Example 3.2, coefficient, extremal mass, upper bound, terminal gain, residual coefficient
+      and maximum
+    lean: EntropyGrouping.FourLetterTable.example_constants
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      100
+    lean: EntropyGrouping.FourLetterTable.zero_100
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      10000
+    lean: EntropyGrouping.FourLetterTable.zero_10000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      1000000
+    lean: EntropyGrouping.FourLetterTable.zero_1000000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error zero and alphabet size
+      100000000
+    lean: EntropyGrouping.FourLetterTable.zero_100000000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 100
+    lean: EntropyGrouping.FourLetterTable.quarter_100
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 10000
+    lean: EntropyGrouping.FourLetterTable.quarter_10000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 1000000
+    lean: EntropyGrouping.FourLetterTable.quarter_1000000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, six-place rounding and largest admissible length at error one quarter and alphabet
+      size 100000000
+    lean: EntropyGrouping.FourLetterTable.quarter_100000000
+    module: lean/Illustration.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the maximum C_N is attained on the ordered probability simplex
+      up to the alphabet cap
+    lean: EntropyGrouping.FiniteCap.optimum_attained
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.2) for every B greater than one, every positive rho
+      and every fixed error in [0,1)
+    lean: EntropyGrouping.FiniteCap.finite_alphabet_asymptotic
+    module: lean/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive limiting coefficient for the two stated powers of N at
+      zero and positive error
+    lean: EntropyGrouping.FiniteCap.power_law
+    module: lean/CapRates.lean
+    status: proved
+  - source: Example 3.2, the leading loss divided by v_N tends to two for B equal to four and rho equal
+      to one
+    lean: EntropyGrouping.FiniteCap.four_letter_limit
+    module: lean/CapRates.lean
     status: proved
   - source: Example 1.2, positivity, total mass, order and the two block probabilities
     lean: EntropyGrouping.law
@@ -484,12 +672,374 @@ alignment:
     lean: EntropyGrouping.entropy_strict
     module: lean/GroupingStrict.lean
     status: proved
+  - source: Lemma 2.1, nonnegativity of each individual slack, including the last one
+    lean: EntropyGrouping.blockSlack_nonneg
+    module: lean/LossTerms.lean
+    status: proved
+  - source: Section 3, the maximizing remainder is strictly between zero and the block size
+    lean: EntropyGrouping.gain_witness
+    module: lean/LossTerms.lean
+    status: proved
+  - source: Section 3, the retained law at zero error including zero coordinates
+    lean: EntropyGrouping.smooth_no_error
+    module: lean/Singleton.lean
+    status: proved
+  - source: Section 3, positive smoothed power sum and its upper bound using the size of the alphabet
+    lean: EntropyGrouping.no_error_sandwich
+    module: lean/Singleton.lean
+    status: proved
+  - source: Example 3.2, maximality of an admissible multiple of four
+    lean: EntropyGrouping.FourLetterTable.last_fit
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, radical formula for the ratio deficit
+    lean: EntropyGrouping.FourLetterTable.ratio_closed
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, positivity of both normalizing scales
+    lean: EntropyGrouping.FourLetterTable.scale_pos
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, expression for the normalized deficit
+    lean: EntropyGrouping.FourLetterTable.relative_closed
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, total mass and power sum of the padded normalized blocks
+    lean: EntropyGrouping.FourLetterTable.model_mass
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, sum of norms and power sum give the displayed trial ratio
+    lean: EntropyGrouping.FourLetterTable.model_ratio
+    module: lean/Illustration.lean
+    status: proved
+  - source: Example 3.2, two rational square-root enclosures certify a strict half-unit rounding bound
+    lean: EntropyGrouping.FourLetterTable.row_from_bounds
+    module: lean/Illustration.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict agreement of row-major positions with lexicographic order
+    lean: EntropyGrouping.FiniteCap.position_strict
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, conversion from a cell sum to a sum over letter positions
+    lean: EntropyGrouping.FiniteCap.position_sum
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a sum over the first N positions including non-full final blocks
+    lean: EntropyGrouping.FiniteCap.prefix_sum
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a constant on the N admissible positions has total weight N times
+      that constant
+    lean: EntropyGrouping.FiniteCap.prefix_const
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the padded grid can hold every admissible letter
+    lean: EntropyGrouping.FiniteCap.fits
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, probability normalization gives the coordinate bounds
+    lean: EntropyGrouping.FiniteCap.source_of_mass
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonemptiness of the ordered simplex for every positive alphabet
+      cap
+    lean: EntropyGrouping.FiniteCap.source_exists
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, compactness of the ordered simplex with a prescribed support bound
+    lean: EntropyGrouping.FiniteCap.compact_sources
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, continuity of the retained power sum
+    lean: EntropyGrouping.FiniteCap.smooth_continuous
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the denominator with positive retained mass
+    lean: EntropyGrouping.FiniteCap.smooth_pos
+    module: lean/CapDomain.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, finite cells recovered from a zero extension
+    lean: EntropyGrouping.FiniteCap.view_unpack
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum over the grid expressed in blocks
+    lean: EntropyGrouping.FiniteCap.view_sum
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero extension preserves the sum over available positions
+    lean: EntropyGrouping.FiniteCap.unpack_sum
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero extension preserves the two order conditions on the array
+    lean: EntropyGrouping.FiniteCap.unpack_order
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, identity between the original smooth entropy ratio and the normalized
+      retained array score
+    lean: EntropyGrouping.FiniteCap.ratio_unpacked
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, each letter strictly before a positive retained letter is kept
+      in full
+    lean: EntropyGrouping.FiniteCap.before_last
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, bound on discarded mass before the final retained letter
+    lean: EntropyGrouping.FiniteCap.discard_bound
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, finite constraints on the normalized profile inherited from the
+      original probability source
+    lean: EntropyGrouping.FiniteCap.profile_of_source
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a sequence of maximizing profiles with any positive alphabet cap,
+      padded with zero rows
+    lean: EntropyGrouping.FiniteCap.maximizing_profiles
+    module: lean/CapProfile.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the limiting distinguished mass lies strictly between zero and
+      one for block size greater than one
+    lean: EntropyGrouping.FiniteCap.peak_range
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the limiting sum of block norms is positive
+    lean: EntropyGrouping.FiniteCap.top_pos
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the coefficient of v_N
+    lean: EntropyGrouping.FiniteCap.slope_pos
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, value at the unique scalar maximum
+    lean: EntropyGrouping.FiniteCap.peak_identity
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, agreement of the affine representation of A_* with the formula
+      in the theorem
+    lean: EntropyGrouping.FiniteCap.top_formula
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, factorization of the power into a linear factor and a power of
+      exponent d minus one
+    lean: EntropyGrouping.FiniteCap.power_mul
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, supporting line inequality at every nonnegative point
+    lean: EntropyGrouping.FiniteCap.tangent
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the scalar contribution does not exceed the limiting coefficient
+    lean: EntropyGrouping.FiniteCap.scalar_peak
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, C_N does not exceed the universal coefficient
+    lean: EntropyGrouping.FiniteCap.optimum_upper
+    module: lean/CapPowers.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, split any transformed mass at the first block
+    lean: EntropyGrouping.FiniteCap.rest_sum
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, mass beyond the first block for a normalized vector
+    lean: EntropyGrouping.FiniteCap.tail_mass_eq
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, exact ratio in terms of the first block and the energy in its tail
+    lean: EntropyGrouping.FiniteCap.score_split
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the last entry of the first block bounds each later letter
+    lean: EntropyGrouping.FiniteCap.rest_bounds
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, tail letters vanish outside the alphabet cap
+    lean: EntropyGrouping.FiniteCap.prefix_rest
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, zero-error bounds for the largest tail mass and the power sum using
+      the original cap
+    lean: EntropyGrouping.FiniteCap.finite_zero
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive-error lower bound on normalized letters before the cut
+    lean: EntropyGrouping.FiniteCap.first_block_bound
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the minimum of the first block does not exceed the second entry
+    lean: EntropyGrouping.FiniteCap.last_le_second
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive-error lower bounds with the one potentially partial letter
+      charged separately
+    lean: EntropyGrouping.FiniteCap.finite_positive
+    module: lean/CapTail.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, bound on the excess of the first block norm over the leading letter
+    lean: EntropyGrouping.FiniteCap.first_correction
+    module: lean/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the off-leading mass in the first block is bounded below by its
+      smallest entry times B minus one
+    lean: EntropyGrouping.FiniteCap.first_width
+    module: lean/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound for the loss of block norm with an explicit coefficient
+    lean: EntropyGrouping.FiniteCap.cost_bound
+    module: lean/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, one-sided finite loss bound from the tangent inequality and the
+      optimal scalar coefficient
+    lean: EntropyGrouping.FiniteCap.lower_loss
+    module: lean/CapGap.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, a common positive rescaling cancels when passing to normalized
+      letters
+    lean: EntropyGrouping.FiniteCap.normalize_scaled
+    module: lean/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, completing the source without increasing the cap or breaking monotone
+      order
+    lean: EntropyGrouping.FiniteCap.fill_source
+    module: lean/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, greedy truncation recovers the prescribed prefix, including a partially
+      filled last block
+    lean: EntropyGrouping.FiniteCap.fill_retained
+    module: lean/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.4) is sufficient to realize a normalized profile on
+      at most N positions
+    lean: EntropyGrouping.FiniteCap.realize_profile
+    module: lean/CapFill.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonnegativity of entries in the test family
+    lean: EntropyGrouping.FiniteCap.flat_nonneg
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the test family has nonincreasing entries
+    lean: EntropyGrouping.FiniteCap.flat_order
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum of any transform vanishing at zero for the one-heavy-letter
+      family
+    lean: EntropyGrouping.FiniteCap.flat_sum
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, sum of a constant partially filled block
+    lean: EntropyGrouping.FiniteCap.partial_sum
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, norm of a constant partially filled block
+    lean: EntropyGrouping.FiniteCap.partial_norm
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound on total block norm in the maximizing residue class
+    lean: EntropyGrouping.FiniteCap.flat_grouped
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, nonasymptotic upper bound for the loss of C_N whenever the test
+      profile fits
+    lean: EntropyGrouping.FiniteCap.flat_bound
+    module: lean/CapFlat.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positivity of v_N for N positive
+    lean: EntropyGrouping.FiniteCap.scale_pos
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, v_N tends to zero in both error regimes
+    lean: EntropyGrouping.FiniteCap.scale_limit
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, exact power identity for the positive-error scale
+    lean: EntropyGrouping.FiniteCap.scale_power
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict separation of two convergent scalar sequences with different
+      limits
+    lean: EntropyGrouping.FiniteCap.smaller_eventually
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, positive powers preserve a limit of zero
+    lean: EntropyGrouping.FiniteCap.power_zero
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, integer rounding preserves the scaled number of letters
+    lean: EntropyGrouping.FiniteCap.blocks_limit
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, height and length limits with a prescribed last-block residue
+    lean: EntropyGrouping.FiniteCap.rounding
+    module: lean/CapScale.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, eventual feasibility of (3.4) and strict room for padding, at each
+      fixed factor c greater than one
+    lean: EntropyGrouping.FiniteCap.capacity
+    module: lean/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, test sources with tail height asymptotic to c times v_N and the
+      matching upper bound
+    lean: EntropyGrouping.FiniteCap.matching_family
+    module: lean/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, convergence of the finite maximum to the universal coefficient
+    lean: EntropyGrouping.FiniteCap.optimum_limit
+    module: lean/CapFit.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, limits of the leading entries, remaining mass and first loss multiplier
+      for extremizing sequences
+    lean: EntropyGrouping.FiniteCap.profile_limits
+    module: lean/CapLimits.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the lower bound has two coefficients tending to the asserted constants
+    lean: EntropyGrouping.FiniteCap.lower_coefficients
+    module: lean/CapLimits.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, simultaneous approximation of the two leading coefficients by sending
+      c down to one
+    lean: EntropyGrouping.FiniteCap.near_one
+    module: lean/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, upper bound on the loss to arbitrary tolerance in both terms
+    lean: EntropyGrouping.FiniteCap.upper_with_tolerance
+    module: lean/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, lower bound on the loss to arbitrary tolerance in both terms
+    lean: EntropyGrouping.FiniteCap.lower_with_tolerance
+    module: lean/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, equation (3.2) as a zero limit after division by the sum of the
+      two scales
+    lean: EntropyGrouping.FiniteCap.loss_asymptotic
+    module: lean/CapLaw.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, which leading coefficients survive below, at and above rho equal
+      to one
+    lean: EntropyGrouping.FiniteCap.leading_cases
+    module: lean/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the combined leading coefficient is strictly positive
+    lean: EntropyGrouping.FiniteCap.leading_pos
+    module: lean/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, limit after division by v_N to the smaller of the two exponents
+    lean: EntropyGrouping.FiniteCap.leading_limit
+    module: lean/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, the dependence of v_N on the cap as an exact power law
+    lean: EntropyGrouping.FiniteCap.scale_exact
+    module: lean/CapRates.lean
+    status: proved
+  - source: Section 3 and Theorem 3.1, strict positivity of the factor multiplying the scale
+    lean: EntropyGrouping.FiniteCap.scaleConstant_pos
+    module: lean/CapRates.lean
+    status: proved
 acknowledgements: Saito and Joudeh proved the two-symbol case. Koga supplied the majorization formula.
   Kuzuoka introduced the conditional convention used in Section 4.
 repository:
   role: substantive-development
 related_formalizations:
-- id: https://github.com/yxchen-leo/smooth-renyi-grouping/tree/e2d444bb9bface40db266e525e4ec506580ed5ea
+- id: https://github.com/yxchen-leo/smooth-renyi-grouping/tree/cfa890068b687441dd914c19ae1efab235557db4
   relationship: builds-on
-  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
-    and the dependency lock are unchanged. The challenge has additional documentation only.
+  note: This is the substantive Lean development of release v1.2.0. All proof modules, targets, configuration
+    and the dependency lock are unchanged.

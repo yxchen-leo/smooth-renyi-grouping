@@ -158,9 +158,103 @@
       ]
     },
     {
-      "module": "Solution",
+      "module": "LossTerms",
       "imports": [
         "SmoothGrouping"
+      ]
+    },
+    {
+      "module": "Singleton",
+      "imports": [
+        "SmoothGrouping"
+      ]
+    },
+    {
+      "module": "Illustration",
+      "imports": [
+        "SmoothGrouping"
+      ]
+    },
+    {
+      "module": "CapDomain",
+      "imports": [
+        "LossTerms"
+      ]
+    },
+    {
+      "module": "CapProfile",
+      "imports": [
+        "CapDomain"
+      ]
+    },
+    {
+      "module": "CapPowers",
+      "imports": [
+        "CapProfile"
+      ]
+    },
+    {
+      "module": "CapTail",
+      "imports": [
+        "CapPowers"
+      ]
+    },
+    {
+      "module": "CapGap",
+      "imports": [
+        "CapTail"
+      ]
+    },
+    {
+      "module": "CapFill",
+      "imports": [
+        "CapPowers"
+      ]
+    },
+    {
+      "module": "CapFlat",
+      "imports": [
+        "CapFill"
+      ]
+    },
+    {
+      "module": "CapScale",
+      "imports": [
+        "CapFlat"
+      ]
+    },
+    {
+      "module": "CapFit",
+      "imports": [
+        "CapScale"
+      ]
+    },
+    {
+      "module": "CapLimits",
+      "imports": [
+        "CapFit",
+        "CapGap"
+      ]
+    },
+    {
+      "module": "CapLaw",
+      "imports": [
+        "CapLimits"
+      ]
+    },
+    {
+      "module": "CapRates",
+      "imports": [
+        "CapLaw",
+        "Illustration"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "SmoothGrouping",
+        "Singleton",
+        "CapRates"
       ]
     },
     {
@@ -243,6 +337,90 @@
     "EntropyGrouping.constant_pos",
     "EntropyGrouping.cells_strict",
     "EntropyGrouping.smooth_strict",
-    "EntropyGrouping.entropy_strict"
+    "EntropyGrouping.entropy_strict",
+    "EntropyGrouping.blockSlack_nonneg",
+    "EntropyGrouping.gain_witness",
+    "EntropyGrouping.smooth_no_error",
+    "EntropyGrouping.no_error_sandwich",
+    "EntropyGrouping.FourLetterTable.last_fit",
+    "EntropyGrouping.FourLetterTable.ratio_closed",
+    "EntropyGrouping.FourLetterTable.scale_pos",
+    "EntropyGrouping.FourLetterTable.relative_closed",
+    "EntropyGrouping.FourLetterTable.model_mass",
+    "EntropyGrouping.FourLetterTable.model_ratio",
+    "EntropyGrouping.FourLetterTable.row_from_bounds",
+    "EntropyGrouping.FiniteCap.position_strict",
+    "EntropyGrouping.FiniteCap.position_sum",
+    "EntropyGrouping.FiniteCap.prefix_sum",
+    "EntropyGrouping.FiniteCap.prefix_const",
+    "EntropyGrouping.FiniteCap.fits",
+    "EntropyGrouping.FiniteCap.source_of_mass",
+    "EntropyGrouping.FiniteCap.source_exists",
+    "EntropyGrouping.FiniteCap.compact_sources",
+    "EntropyGrouping.FiniteCap.smooth_continuous",
+    "EntropyGrouping.FiniteCap.smooth_pos",
+    "EntropyGrouping.FiniteCap.view_unpack",
+    "EntropyGrouping.FiniteCap.view_sum",
+    "EntropyGrouping.FiniteCap.unpack_sum",
+    "EntropyGrouping.FiniteCap.unpack_order",
+    "EntropyGrouping.FiniteCap.ratio_unpacked",
+    "EntropyGrouping.FiniteCap.before_last",
+    "EntropyGrouping.FiniteCap.discard_bound",
+    "EntropyGrouping.FiniteCap.profile_of_source",
+    "EntropyGrouping.FiniteCap.maximizing_profiles",
+    "EntropyGrouping.FiniteCap.peak_range",
+    "EntropyGrouping.FiniteCap.top_pos",
+    "EntropyGrouping.FiniteCap.slope_pos",
+    "EntropyGrouping.FiniteCap.peak_identity",
+    "EntropyGrouping.FiniteCap.top_formula",
+    "EntropyGrouping.FiniteCap.power_mul",
+    "EntropyGrouping.FiniteCap.tangent",
+    "EntropyGrouping.FiniteCap.scalar_peak",
+    "EntropyGrouping.FiniteCap.optimum_upper",
+    "EntropyGrouping.FiniteCap.rest_sum",
+    "EntropyGrouping.FiniteCap.tail_mass_eq",
+    "EntropyGrouping.FiniteCap.score_split",
+    "EntropyGrouping.FiniteCap.rest_bounds",
+    "EntropyGrouping.FiniteCap.prefix_rest",
+    "EntropyGrouping.FiniteCap.finite_zero",
+    "EntropyGrouping.FiniteCap.first_block_bound",
+    "EntropyGrouping.FiniteCap.last_le_second",
+    "EntropyGrouping.FiniteCap.finite_positive",
+    "EntropyGrouping.FiniteCap.first_correction",
+    "EntropyGrouping.FiniteCap.first_width",
+    "EntropyGrouping.FiniteCap.cost_bound",
+    "EntropyGrouping.FiniteCap.lower_loss",
+    "EntropyGrouping.FiniteCap.normalize_scaled",
+    "EntropyGrouping.FiniteCap.fill_source",
+    "EntropyGrouping.FiniteCap.fill_retained",
+    "EntropyGrouping.FiniteCap.realize_profile",
+    "EntropyGrouping.FiniteCap.flat_nonneg",
+    "EntropyGrouping.FiniteCap.flat_order",
+    "EntropyGrouping.FiniteCap.flat_sum",
+    "EntropyGrouping.FiniteCap.partial_sum",
+    "EntropyGrouping.FiniteCap.partial_norm",
+    "EntropyGrouping.FiniteCap.flat_grouped",
+    "EntropyGrouping.FiniteCap.flat_bound",
+    "EntropyGrouping.FiniteCap.scale_pos",
+    "EntropyGrouping.FiniteCap.scale_limit",
+    "EntropyGrouping.FiniteCap.scale_power",
+    "EntropyGrouping.FiniteCap.smaller_eventually",
+    "EntropyGrouping.FiniteCap.power_zero",
+    "EntropyGrouping.FiniteCap.blocks_limit",
+    "EntropyGrouping.FiniteCap.rounding",
+    "EntropyGrouping.FiniteCap.capacity",
+    "EntropyGrouping.FiniteCap.matching_family",
+    "EntropyGrouping.FiniteCap.optimum_limit",
+    "EntropyGrouping.FiniteCap.profile_limits",
+    "EntropyGrouping.FiniteCap.lower_coefficients",
+    "EntropyGrouping.FiniteCap.near_one",
+    "EntropyGrouping.FiniteCap.upper_with_tolerance",
+    "EntropyGrouping.FiniteCap.lower_with_tolerance",
+    "EntropyGrouping.FiniteCap.loss_asymptotic",
+    "EntropyGrouping.FiniteCap.leading_cases",
+    "EntropyGrouping.FiniteCap.leading_pos",
+    "EntropyGrouping.FiniteCap.leading_limit",
+    "EntropyGrouping.FiniteCap.scale_exact",
+    "EntropyGrouping.FiniteCap.scaleConstant_pos"
   ]
 }

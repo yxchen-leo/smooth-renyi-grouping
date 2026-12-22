@@ -1,6 +1,8 @@
 module
 
 public import SmoothGrouping
+public import Singleton
+public import CapRates
 
 @[expose] public section
 open EntropyGrouping Finset Filter Topology
