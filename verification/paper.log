@@ -1,9 +1,7 @@
-PASS tectonic SmoothGrouping.pdf (108264 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic SmoothGrouping.pdf (108264 bytes)
+PASS tectonic SmoothGrouping.pdf (112482 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP SmoothGrouping-arXiv.zip 45 files SHA256 434768bf422f74802061389cdaf003ca9a4f25b134ea9d76ff5bd81484bb7b0a
+ZIP SmoothGrouping-arXiv.zip 60 files SHA256 d4787f9fb17be26def3e64ba0a2a4e841ebc8ca0d99ad4e69ee8fd6da4f5e21c
 
 Layout check using Poppler
 US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
@@ -11,8 +9,8 @@ US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 02  28.58  28.40  26.99  50.80
 03  28.58  28.75  26.99  41.45
 04  28.58  28.40  26.99  51.51
-05  28.58  28.40  26.99  37.57
-06  28.58  28.40  26.99  33.87
-07  28.58  28.40  26.99  32.46
-08  28.75  28.40  26.99  70.03
+05  28.58  28.40  26.99  32.98
+06  28.75  28.58  26.99  43.57
+07  28.58  28.40  26.99  43.39
+08  28.75  28.40  26.99  42.69
 All page margins passed, including the running heads and page numbers.

@@ -9,3 +9,5 @@ For each decreasing integer input of length one through six with entries in the 
 The final rows evaluate the family of Example 3.2 at five sizes for each error level. The program uses 70-digit decimal arithmetic. The paper rounds the first four values per row to six decimal places. They describe the given construction. Optimality at a fixed size does not follow from the table.
 
 [Scope](https://github.com/yxchen-leo/smooth-renyi-grouping/blob/v1.1.0/docs/theorem-map.md) · [Example in Lean](../lean/Grouping.lean)
+
+[Illustration](../lean/Illustration.lean) independently proves all eight rounded results in Example 3.2 using rational bounds. The two additional runs at $N=10^{12}$ are outside that Lean table.

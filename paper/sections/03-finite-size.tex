@@ -4,8 +4,8 @@ Theorem~\ref{th:sharp} excludes equality on every finite alphabet.
 We now quantify the resulting deficit for $B>1$. With $B,\rho,\eps$
 fixed and $N\ge1$, let $C_N$ denote the maximum of $\mathcal R(p)$ over decreasing
 probability vectors on at most $N$ letters. The cap applies
-\emph{before} truncation. At positive error some of the $N$
-positions must accommodate the discarded mass.
+\emph{before} truncation. At positive error these same $N$
+positions must hold the discarded mass as well as the retained mass.
 The maximum exists by continuity of \eqref{eq:retain} on the closed
 ordered simplex and positivity of $F_\eps(p)$.
 
@@ -68,7 +68,7 @@ $R=a+k(1-L_1)+E(w)$ and $w_1\le m$, so
 \end{equation}
 
 \head{Lower bound on the loss}
-Take maximizers for $C_N$. Theorem~\ref{th:sharp} shows $C_N\to C_{B,\rho}$,
+Take maximizers for $C_N$. The maxima increase to $C_{B,\rho}$ by Theorem~\ref{th:sharp},
 so Proposition~\ref{prop:stable} gives $u_1\to a_*>0$ and $u_2\to0$.
 The estimate
 \[
@@ -79,78 +79,85 @@ gives $L_1-a\ge(1-o(1))(B-1)m$. By \eqref{eq:tailbound}
 and \eqref{eq:gamma}, $A(a)-R\ge(c_0-o(1))m$. Both $A(a)$ and
 $R$ tend to $A_*$.
 
-If $\eps=0$, the $N-B$ tail positions have total mass
-$1-L_1\to1-a_*$ and are bounded above by $m$. They give
+Write $T=1-L_1$ for the tail mass and $Q=\sum_{i>B}u_i^d$
+for its power sum. We have $T\to 1-a_*>0$. The scale of $m$ and
+the cost of the tail depend on whether any probability is discarded.
+
+At zero error, the tail has at most $N$ entries, each at most $m$.
+By convexity,
 \[
- m\ge(1-o(1))v_N,\qquad
- \sum_{i>B}u_i^d\ge\frac{(1-L_1)^d}{(N-B)^{d-1}}
-      =(1-a_*+o(1))v_N^{d-1}.
+ m\ge T/N=(1+o(1))v_N,\qquad
+ Q\ge T(T/N)^{d-1}=(1-a_*+o(1))v_N^{d-1}.
 \]
-If $\eps>0$, let $j$ be the last positive retained index. There
-are eventually more than $B+1$ positive entries, since the mass after
-the first entry tends to $1-a_*>0$ and $u_2\to0$. For $i<j$,
-$q_i=p_i\ge\eps/N$, because the discarded mass consists of at most
-$N$ portions each bounded by $p_i$. Since
-$\sum_i u_i^d\to a_*^d$, this gives
+For $\eps>0$, let $j$ be the last positive retained index.
+Eventually $j>B$ since $T$ has a positive limit.
+For every $i<j$, we have $q_i=p_i\ge\eps/N$. Indeed, the discarded
+mass consists of at most $N$ portions, each bounded by $p_i$.
+Since $q_i=su_i^d/\sum_\ell u_\ell^d$, it follows that
 \[
- u_i\ge\left(\frac{\eps\sum_\ell u_\ell^d}{sN}\right)^{1/d}
-        =(1+o(1))v_N\qquad(i<j).
+ u_i\ge t_N:=u_1\left(\frac{\eps}{sN}\right)^{1/d}
+       =(1+o(1))v_N \qquad(i<j).
 \]
-In particular, $m\ge(1-o(1))v_N$. Since $u_j\le u_2\to0$,
+In particular $m\ge t_N$. The entry at $j$ may be truncated, but
+$u_j\le u_2\to0$. Hence
 \[
- \sum_{i>B}u_i^d
- \ge \sum_{B<i<j}u_i u_i^{d-1}
- \ge (1-L_1-u_j)(1-o(1))v_N^{d-1}
- =(1-a_*+o(1))v_N^{d-1}.
+ Q\ge\sum_{B<i<j} u_i u_i^{d-1}
+    \ge(T-u_2)t_N^{d-1}
+    =(1-a_*+o(1))v_N^{d-1}.
 \]
-In both cases the mean value theorem gives
-\[
- A(a)^d-R^d=(dA_*^{d-1}+o(1))(A(a)-R).
-\]
-Using these estimates in \eqref{eq:loss} and dropping
-$f(a_*)-f(a)\ge0$ gives the required lower bound.
+In both cases convexity gives
+$A(a)^d-R^d\ge dR^{d-1}(A(a)-R)$. Keeping this term and $Q$ in
+\eqref{eq:loss} gives the required lower estimate.
 
 \head{A matching alphabet}
-Let $l$ attain the maximum in \eqref{eq:gamma}. We choose $n$
-retained letters with $n\equiv l\bmod B$ and take $u_1=a_*$ and
-$x=u_2=\cdots=u_n=(1-a_*)/(n-1)$. At zero error take $n$ maximal
-subject to $n\le N$. At positive error put
-\[
- \eta_N=N^{-(d-1)/(2d)}
-\]
-and take $n$ maximal in this residue class subject to
-$n\le 1+(1-a_*)/((1+\eta_N)v_N)$. In both cases $n\to\infty$ and
-$x/v_N\to1$. At positive error $n=O(N^{1/d})<N$ eventually, and
-\begin{equation}\label{eq:append}
- \frac{s x^d}{a_*^d+(1-a_*)x^{d-1}}\ge\frac{\eps}{N-n}
-\end{equation}
-for all sufficiently large $N$. Indeed, this is equivalent to
-\[
- (x/v_N)^d\ge
- \frac{1+(1-a_*)x^{d-1}/a_*^d}{1-n/N}.
-\]
-The left side is at least $(1+\eta_N)^d$, while the right side is
-$1+O(N^{-(d-1)/d})$. Thus the retained masses $q_i=su_i^d/\sum u_i^d$
-can be followed by $N-n$ equal probabilities of total mass $\eps$
-without disturbing the order. If $\eps=0$ use zero padding.
+Fix $c>1$. We construct an admissible source whose small entries
+in the normalized vector have size asymptotic to $cv_N$. The slack
+in $c$ makes room for the discarded probability. We let $c$ decrease
+to one only after taking the limit in $N$.
 
-For the last block, indexed by $j$, we have
-$r_j-kL_j=(l^{1/d}-kl)x=\gamma x$ by the choice of $n$.
-Every other block after the first satisfies $r_j=kL_j$. Thus
+Choose a maximizer $l$ in \eqref{eq:gamma}, so $1\le l<B$.
+Write $b=1-a_*$ and set
 \[
- \begin{aligned}
- a&=(a_*^d+(B-1)x^d)^{1/d}=a_*+O(x^d),\\
- R&=a+k(1-L_1)+\gamma x=A_*-c_0x+O(x^d),\\
- \sum_{i>B}u_i^d&=(1-a_*)x^{d-1}-(B-1)x^d .
- \end{aligned}
+ n=B\left\lfloor\frac{b}{Bc v_N}\right\rfloor+l,\qquad
+ u_1=a_*,\qquad u_2=\cdots=u_n=x=\frac{b}{n-1}.
 \]
-Substitution in \eqref{eq:ratio} gives the reverse estimate
-in \eqref{eq:asymp}.
+Then $n v_N\to b/c$ and $x/v_N\to c$. In particular, $x<a_*$
+eventually. The retained probabilities are
+$q_i=su_i^d/(a_*^d+b x^{d-1})$. If $\eps=0$, then $n/N\to1/c<1$,
+so we may pad with zeros. If $\eps>0$, then $n=O(N^{1/d})=o(N)$.
+We can append $N-n$ equal probabilities of total mass $\eps$ provided
+\begin{equation}\label{eq:append}
+ \frac{s x^d}{a_*^d+b x^{d-1}}\ge\frac{\eps}{N-n}.
+\end{equation}
+Equivalently,
+\[
+ (x/v_N)^d\ge\frac{1+b x^{d-1}/a_*^d}{1-n/N}.
+\]
+The left side tends to $c^d>1$ and the right side to one.
+Thus the proposed source is ordered and truncation recovers $q$.
+
+The first block has norm at least $a_*$. The last block contributes
+$\gamma x$ in excess of $k$ times its mass, and every intervening
+block has zero excess. Consequently
+\[
+ R\ge a_*+k\big(1-a_*-(B-1)x\big)+\gamma x=A_*-c_0x .
+\]
+Since $\sum_i u_i^d=a_*^d+b x^{d-1}$, the tangent bound at $A_*$
+and \eqref{eq:ratio} give
+\[
+ C_{B,\rho}-C_N\le A_*^d-R^d+b x^{d-1}
+       \le dA_*^{d-1}c_0x+b x^{d-1}.
+\]
+Subtract the two explicit terms on the right of \eqref{eq:asymp}
+and divide by $v_N+v_N^{d-1}$. The lower estimate gives a nonnegative
+lower limit. The upper limit is at most
+$\max\{dA_*^{d-1}c_0(c-1),b(c^{d-1}-1)\}$ for every $c>1$.
+Letting $c\downarrow1$ proves \eqref{eq:asymp}.
 \end{proof}
 
 When $\rho=1$, the two contributions to \eqref{eq:asymp}
 have the same order. We illustrate their sum on the explicit
-family just constructed.
+family with equal tail entries, choosing the longest admissible tail.
 
 \begin{exmp}[The scale change at $B=4$, $\rho=1$]\label{ex:finite}
 Here $k=1/2$, $a_*=1/3$, $A_*=2/3$, $\gamma=1/2$ and $c_0=1$.

@@ -65,8 +65,10 @@ The four-symbol violation in Example~\ref{ex:four} is
 The declaration \texttt{retained\_extremizing\_iff} proves
 Proposition~\ref{prop:stable} for the retained arrays, and
 \texttt{joint\_least} proves Corollary~\ref{cor:side} in power form.
-In Section~\ref{sec:finite}, \texttt{finite\_tail} verifies
-\eqref{eq:tailbound} and \texttt{fits\_example} verifies the size
-condition of Example~\ref{ex:finite}. The asymptotic formula
-\eqref{eq:asymp} has a paper proof. The numerical table comes
-from a separate calculation.
+For the alphabet bound, \texttt{FiniteCap.optimum} maximizes over
+sources supported on the first $N$ positions, before truncation.
+The theorem \texttt{FiniteCap.finite\_alphabet\_asymptotic} proves
+\eqref{eq:asymp} in the variables $B,\rho,\eps$, and
+\texttt{FiniteCap.power\_law} gives the positive leading coefficient
+at each error level. The declarations in \texttt{FourLetterTable}
+verify all eight rounded entries in Example~\ref{ex:finite}.

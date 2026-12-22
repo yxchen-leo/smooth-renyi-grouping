@@ -1,4 +1,4 @@
-# Reproducing v1.1.0
+# Reproducing v1.2.0
 
 Use a clean checkout with LF line endings, Git and Python 3.10 or later. Python scripts use the standard library. Run commands at the repository root unless they change directory. A short checkout path helps on Windows.
 
@@ -22,11 +22,11 @@ cd ..
 python -B scripts/check_lean.py
 ```
 
-The Lake build covers the default proof and audit targets. The Python driver checks the pinned toolchain and Git revisions, then rebuilds the 22 local modules independently in temporary storage. For a prebuilt Mathlib checkout with its own matching packages, pass `--mathlib PATH` to the Python driver. Pass `--temp-dir PATH` to select an existing temporary parent. Allow space for the exports and the kernel replay.
+The Lake build covers the default proof and audit targets. The Python driver checks the pinned toolchain and Git revisions, then rebuilds the 37 local modules independently in temporary storage. For a prebuilt Mathlib checkout with its own matching packages, pass `--mathlib PATH` to the Python driver. Pass `--temp-dir PATH` to select an existing temporary parent. Allow space for the exports and the kernel replay.
 
-1. [audit.json](../lean/audit.json) gives the import order. The proof modules may not import the independent specification. Only [Challenge](../lean/Challenge.lean) contains nine deliberate placeholders.
-2. [Audit](../lean/Audit.lean) and [check_axioms.py](../scripts/check_axioms.py) report the dependencies of all 82 audited declarations. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext`.
-3. [check_comparator.py](../scripts/check_comparator.py) exports the two environments separately. [CheckTypes](../scripts/CheckTypes.lean) calls Lake.Check to compare the nine statements and their referenced definitions and check proof dependencies. The standalone checker imports neither set of answers. The [theorem map](theorem-map.md) explains the mathematical interpretation.
+1. [audit.json](../lean/audit.json) gives the import order. The proof modules may not import the independent specification. Only [Challenge](../lean/Challenge.lean) contains 26 deliberate placeholders.
+2. [Audit](../lean/Audit.lean) and [check_axioms.py](../scripts/check_axioms.py) report the dependencies of all 183 audited declarations. The allowed axioms are `Classical.choice`, `Quot.sound` and `propext`.
+3. [check_comparator.py](../scripts/check_comparator.py) exports the two environments separately. [CheckTypes](../scripts/CheckTypes.lean) calls Lake.Check to compare the 26 statements and their referenced definitions and check proof dependencies. The standalone checker imports neither set of answers. The [theorem map](theorem-map.md) explains the mathematical interpretation.
 4. The driver runs `leanchecker --from-export` in a fresh kernel environment. On Linux with bubblewrap and user namespaces, add `--lake-comparator` for the additional Lake CLI check. The portable comparison and kernel replay run in both modes.
 
 ## Computations and paper

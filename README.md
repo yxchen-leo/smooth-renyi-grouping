@@ -1,6 +1,6 @@
 # Sharp constants for grouping smooth Rényi entropy
 
-**Chen Yanxi** · Research paper and companion software · Repository v1.1.0 · 8 pages · 20 December 2026
+**Chen Yanxi** · Research paper and companion software · Repository v1.2.0 · 8 pages · 22 December 2026
 
 [Read the paper](output/pdf/SmoothGrouping.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/smooth-renyi-grouping/releases) · [BibTeX](citation.bib)
 
@@ -21,9 +21,11 @@ For $B>1$ the loss incurred by limiting the input alphabet to $N$ letters has a 
 
 Lean 4.35.0 proves the sharp bound, strictness on every finite source, the validity threshold, the four-letter violation and the characterization of sequences approaching equality for retained arrays. The conditional version has a single error budget across the values of the side information.
 
-For Theorem 3.1, Lean proves the finite tail bound (3.3). The asymptotic formula (3.2) has a paper proof. The size test in Example 3.2 is formalized, and a [separate computation](computations/README.md) evaluates that family.
+Lean also proves the finite-alphabet expansion (3.2) for every integer $B>1$, every $\rho>0$ and each fixed $0\le\varepsilon<1$. The [proof](lean/CapLaw.lean) counts letters **before** truncation. At zero error the loss has order $N^{-\min(1,\rho)}$. At positive error its order is $N^{-\min(1,\rho)/(1+\rho)}$. Both terms in (3.2) contribute at $\rho=1$.
 
-See the [theorem map](docs/theorem-map.md) for the nine independently compared statements and 73 supporting declarations, the [proof outline](docs/proof-outline.md) for the argument, and the [verification record](verification/README.md) for replay and build results.
+For $B=1$ at zero error the exact deficit is $N^{-\rho}$, attained by the uniform source. Lean checks [all eight entries](lean/Illustration.lean) in Example 3.2 and the largest admissible tail length for each. A [separate computation](computations/README.md) evaluates the same trial sources and two larger cases.
+
+See the [theorem map](docs/theorem-map.md), [index of 26 comparisons and 157 supporting declarations](docs/lean-index.md), [proof outline](docs/proof-outline.md) and [verification record](verification/README.md).
 
 ## Reproduce the checks
 

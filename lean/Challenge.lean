@@ -164,3 +164,190 @@ theorem conditional (B : ℕ) (ρ ε : ℝ) (hB : 0 < B) (hr : 0 < ρ)
   sorry
 
 end SmoothGroupingClaim
+
+noncomputable section
+namespace EntropyGrouping
+section
+variable {ι : Type*} [LinearOrder ι]
+
+def retain (S : Finset ι) (p : ι → ℝ) (s : ℝ) (i : ι) : ℝ :=
+  min (p i) (max 0 (s - ∑ j ∈ S.filter (· < i), p j))
+
+def smooth [Fintype ι] (d s : ℝ) (p : ι → ℝ) : ℝ :=
+  (∑ i, (retain univ p s i)^(1/d))^d
+
+end
+
+variable {B n : ℕ} {d : ℝ}
+
+def blockSlack (d : ℝ) (n : ℕ) (u : ℕ → Fin B → ℝ) (i : ℕ) : ℝ :=
+  factor B d * ((∑ j, u i j) - blockNorm d (u i)) -
+    (1-factor B d) * (if i + 1 < n then blockNorm d (u (i+1)) else 0)
+
+theorem slack_decomposition (hB : 0 < B) (hd : 1 < d) (hn : 0 < n)
+    {u : ℕ → Fin B → ℝ} (hu : Ordered n u)
+    (hm : (∑ i ∈ range n, ∑ j, u i j) = 1) :
+    factor B d + (1-factor B d) * blockNorm d (u 0) -
+        (∑ i ∈ range n, blockNorm d (u i)) =
+      (∑ i ∈ range n, blockSlack d n u i) ∧
+    (∀ i < n, 0 ≤ blockSlack d n u i) ∧ 0 ≤ ∑ i ∈ range n, blockSlack d n u i := by
+  sorry
+
+theorem loss_decomposition (hB : 0 < B) (hd : 1 < d)
+    {q : ℕ → Fin B → ℝ} (hq : Ordered (n+1) q)
+    (hs : 0 < ∑ i ∈ range (n+1), ∑ j, q i j) :
+    let u := normalize d (n+1) q
+    let k := factor B d
+    let a := blockNorm d (u 0)
+    let R := ∑ i ∈ range (n+1), blockNorm d (u i)
+    let A (t : ℝ) := k + (1-k)*t
+    let f (t : ℝ) := A t ^ d - t^d
+    let x := f (bestFirst d k) - f a
+    let y := A a ^ d - R^d
+    let z := ∑ i ∈ range n, blockNorm d (u (i+1)) ^ d
+    constantOf d k - retainedRatio d (n+1) q = x + y + z ∧
+      0 ≤ x ∧ 0 ≤ y ∧ 0 ≤ z := by
+  sorry
+
+theorem endGain_strict (hB : 1 < B) (hd : 1 < d) :
+    0 < endGain B d ∧ 0 < factor B d * ((B:ℝ)-1) - endGain B d := by
+  sorry
+
+def singletonValues (N : ℕ) (d : ℝ) : Set ℝ :=
+  {v | ∃ n : ℕ, 0 < n ∧ n ≤ N ∧ ∃ p : Fin n → ℝ,
+    (∀ i, 0 ≤ p i) ∧ Antitone p ∧ (∑ i, p i) = 1 ∧
+    v = (smooth d 1 p - 1) / smooth d 1 p}
+
+theorem singleton_max (hn : 0 < n) (hd : 1 < d) :
+    IsGreatest (singletonValues n d) (1 - (n:ℝ)^(1-d)) := by
+  sorry
+
+namespace FourLetterTable
+
+def fits (N : ℕ) (quarter : Bool) (m : ℕ) : Prop :=
+  4 ≤ m ∧ 4 ∣ m ∧
+    if quarter then
+      m+1 < N ∧ (m+8)^2 ≤ 12*N+52
+    else m+1 ≤ N
+
+def ratio (m : ℕ) : ℝ :=
+  let x := 2/(3*(m:ℝ))
+  let first := Real.sqrt ((1/3:ℝ)^2+3*x^2)
+  (first+((m:ℝ)/4-1)*2*x+x)^2 - ((1/3:ℝ)^2+m*x^2)
+
+def scale (N : ℕ) (q : Bool) : ℝ :=
+  if q then Real.sqrt (3*N) else N/2
+
+def relativeLoss (N m : ℕ) (q : Bool) : ℝ :=
+  (1/3 - ratio m) / (2 * (1/(3 * scale N q)))
+
+def reported (N m y : ℕ) (q : Bool) : Prop :=
+  IsGreatest {t | fits N q t} m ∧
+    (2*(y:ℝ)-1)/2000000 < relativeLoss N m q ∧
+    relativeLoss N m q < (2*(y:ℝ)+1)/2000000
+
+theorem example_constants :
+    factor 4 2 = 1/2 ∧ bestFirst 2 (factor 4 2) = 1/3 ∧
+    factor 4 2 + (1 - factor 4 2) * bestFirst 2 (factor 4 2) = 2/3 ∧
+    endGain 4 2 = 1/2 ∧ factor 4 2 * ((4:ℝ)-1) - endGain 4 2 = 1 ∧
+    constantOf 2 (factor 4 2) = 1/3 := by
+  sorry
+
+theorem zero_100 : reported 100 96 1016578 false := by
+  sorry
+
+theorem zero_10000 : reported 10000 9996 1000167 false := by
+  sorry
+
+theorem zero_1000000 : reported 1000000 999996 1000002 false := by
+  sorry
+
+theorem zero_100000000 : reported 100000000 99999996 1000000 false := by
+  sorry
+
+theorem quarter_100 : reported 100 24 1308343 true := by
+  sorry
+
+theorem quarter_10000 : reported 10000 336 1023841 true := by
+  sorry
+
+theorem quarter_1000000 : reported 1000000 3456 1001668 true := by
+  sorry
+
+theorem quarter_100000000 : reported 100000000 34632 1000193 true := by
+  sorry
+
+end FourLetterTable
+end EntropyGrouping
+end
+
+noncomputable section
+namespace EntropyGrouping.FiniteCap
+variable {B n N : ℕ} {s d a x y : ℝ}
+
+def position (i : Cell n B) : ℕ := B * (ofLex i).1.val + (ofLex i).2.val
+
+def sources (n B N : ℕ) : Set (Cell n B → ℝ) :=
+  {p | p ∈ Set.Icc 0 1 ∧ Antitone p ∧ (∑ i, p i) = 1 ∧
+      ∀ i, N ≤ position i → p i = 0}
+
+def ratio (d s : ℝ) (p : Cell n B → ℝ) : ℝ :=
+  (smooth d s (rows p) - s) / smooth d s p
+
+def optimum (B : ℕ) (d s : ℝ) (N : ℕ) : ℝ :=
+  sSup (ratio d s '' sources (N+2) B N)
+
+theorem optimum_attained (hB : 0 < B) (hd : 1 < d)
+    (hs : 0 < s) (hs1 : s ≤ 1) (hN : 0 < N) :
+    IsGreatest (ratio d s '' sources (N+2) B N) (optimum B d s N) := by
+  sorry
+
+def peak (B : ℕ) (d : ℝ) := bestFirst d (factor B d)
+
+def line (B : ℕ) (d a : ℝ) := factor B d + (1-factor B d)*a
+
+def top (B : ℕ) (d : ℝ) := line B d (peak B d)
+
+def cost (B : ℕ) (d : ℝ) := factor B d * ((B:ℝ)-1) - endGain B d
+
+def slope (B : ℕ) (d : ℝ) := d * top B d ^ (d-1) * cost B d
+
+def limitValue (B : ℕ) (d : ℝ) := constantOf d (factor B d)
+
+def scale (B : ℕ) (d s : ℝ) (N : ℕ) : ℝ :=
+  if s = 1 then (1-peak B d) / N else peak B d * ((1-s)/(s*N))^(1/d)
+
+theorem finite_alphabet_asymptotic (B : ℕ) (ρ ε : ℝ) (hB : 1 < B)
+    (hr : 0 < ρ) (he : 0 ≤ ε) (he1 : ε < 1) :
+    let d := 1+ρ
+    let s := 1-ε
+    let a := peak B d
+    let v (N : ℕ) := if ε = 0 then (1-a)/N else a*(ε/(s*N))^(1/d)
+    Tendsto (fun N : ℕ =>
+      (constantOf d (factor B d) - optimum B d s N -
+        (d*top B d^ρ*cost B d*v N + (1-a)*v N^ρ)) /
+          (v N + v N^ρ)) atTop (𝓝 0) := by
+  sorry
+
+def exponent (d : ℝ) := min 1 (d-1)
+
+def scaleConstant (B : ℕ) (d s : ℝ) :=
+  if s = 1 then 1-peak B d else peak B d * ((1-s)/s)^(1/d)
+
+def leading (B : ℕ) (d : ℝ) :=
+  slope B d * (0:ℝ)^(1-exponent d) + (1-peak B d)* (0:ℝ)^(d-1-exponent d)
+
+theorem power_law (hB : 1 < B) (hd : 1 < d) (hs : 0 < s) (hs1 : s ≤ 1) :
+    let p := min 1 (d-1)
+    let z := if s = 1 then p else p/d
+    let K := leading B d * scaleConstant B d s ^ p
+    0 < K ∧ Tendsto (fun N : ℕ =>
+      (limitValue B d - optimum B d s N) * (N:ℝ)^z) atTop (𝓝 K) := by
+  sorry
+
+theorem four_letter_limit (hs : 0 < s) (hs1 : s ≤ 1) :
+    Tendsto (fun N : ℕ => (1/3 - optimum 4 2 s N) / scale 4 2 s N) atTop (𝓝 2) := by
+  sorry
+
+end EntropyGrouping.FiniteCap
+end

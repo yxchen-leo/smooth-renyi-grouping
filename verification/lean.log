@@ -29,6 +29,21 @@ BUILD GroupingArrays
 BUILD GroupingRaw
 BUILD GroupingGain
 BUILD SmoothGrouping
+BUILD LossTerms
+BUILD Singleton
+BUILD Illustration
+BUILD CapDomain
+BUILD CapProfile
+BUILD CapPowers
+BUILD CapTail
+BUILD CapGap
+BUILD CapFill
+BUILD CapFlat
+BUILD CapScale
+BUILD CapFit
+BUILD CapLimits
+BUILD CapLaw
+BUILD CapRates
 BUILD Solution
 BUILD Audit
 AXIOMS SmoothGroupingClaim.optimum [Classical.choice, Quot.sound, propext]
@@ -40,6 +55,23 @@ AXIOMS SmoothGroupingClaim.extremizing [Classical.choice, Quot.sound, propext]
 AXIOMS SmoothGroupingClaim.finiteTail [Classical.choice, Quot.sound, propext]
 AXIOMS SmoothGroupingClaim.exampleFit [Classical.choice, Quot.sound, propext]
 AXIOMS SmoothGroupingClaim.conditional [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.slack_decomposition [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.loss_decomposition [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.endGain_strict [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.singleton_max [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.example_constants [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.zero_100 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.zero_10000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.zero_1000000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.zero_100000000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.quarter_100 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.quarter_10000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.quarter_1000000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.quarter_100000000 [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.optimum_attained [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.finite_alphabet_asymptotic [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.power_law [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.four_letter_limit [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.law [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.group_size [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.violates_86 [Classical.choice, Quot.sound, propext]
@@ -113,9 +145,93 @@ AXIOMS EntropyGrouping.constant_pos [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.cells_strict [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.smooth_strict [Classical.choice, Quot.sound, propext]
 AXIOMS EntropyGrouping.entropy_strict [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.blockSlack_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.gain_witness [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.smooth_no_error [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.no_error_sandwich [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.last_fit [Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.ratio_closed [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.scale_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.relative_closed [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.model_mass [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.model_ratio [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FourLetterTable.row_from_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.position_strict [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.position_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.prefix_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.prefix_const [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.fits []
+AXIOMS EntropyGrouping.FiniteCap.source_of_mass [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.source_exists [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.compact_sources [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.smooth_continuous [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.smooth_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.view_unpack [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.view_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.unpack_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.unpack_order [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.ratio_unpacked [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.before_last [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.discard_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.profile_of_source [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.maximizing_profiles [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.peak_range [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.top_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.slope_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.peak_identity [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.top_formula [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.power_mul [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.tangent [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scalar_peak [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.optimum_upper [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.rest_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.tail_mass_eq [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.score_split [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.rest_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.prefix_rest [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.finite_zero [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.first_block_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.last_le_second [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.finite_positive [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.first_correction [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.first_width [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.cost_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.lower_loss [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.normalize_scaled [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.fill_source [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.fill_retained [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.realize_profile [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.flat_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.flat_order [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.flat_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.partial_sum [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.partial_norm [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.flat_grouped [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.flat_bound [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scale_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scale_limit [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scale_power [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.smaller_eventually [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.power_zero [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.blocks_limit [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.rounding [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.capacity [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.matching_family [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.optimum_limit [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.profile_limits [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.lower_coefficients [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.near_one [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.upper_with_tolerance [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.lower_with_tolerance [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.loss_asymptotic [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.leading_cases [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.leading_pos [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.leading_limit [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scale_exact [Classical.choice, Quot.sound, propext]
+AXIOMS EntropyGrouping.FiniteCap.scaleConstant_pos [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 9 statements and checked 82 theorem dependencies.
+Lake.Check matched 26 statements and checked 183 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 22 fresh builds, 82 axiom reports, 9 statement comparisons and kernel replay.
+PASS 37 fresh builds, 183 axiom reports, 26 statement comparisons and kernel replay.

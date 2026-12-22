@@ -7,11 +7,11 @@ type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.1.0
-date-released: '2026-12-20'
-abstract: For each fixed error level, we determine the least coefficient for grouping consecutive symbols
-  of a decreasing source in the exponentiated smooth Rényi entropy. We characterize near equality and
-  compute the leading loss under an input alphabet bound.
+version: 1.2.0
+date-released: '2026-12-22'
+abstract: For each block size and smoothing level we find the optimal coefficient for grouping smooth
+  Rényi entropy. For block sizes greater than one we prove the leading deficit under an input alphabet
+  bound. The loss has different powers of the alphabet size at zero error and at each fixed positive error.
 keywords:
 - smooth Rényi entropy
 - guessing
@@ -27,5 +27,5 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/v1.1.0/output/pdf/SmoothGrouping.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/smooth-renyi-grouping/blob/v1.2.0/output/pdf/SmoothGrouping.pdf

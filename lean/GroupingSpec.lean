@@ -53,5 +53,36 @@ def Z (j : Fin 2) : ℝ :=
 def renyi {n : ℕ} (a : ℝ) (p : Fin n → ℝ) : ℝ :=
   (1 - a)⁻¹ * Real.logb 2 (∑ i, (p i)^a)
 
+namespace FourLetterTable
+
+/-- The tail length must be divisible by four. In the positive-error
+row of Example 3.2, the last retained mass must accommodate the discarded
+tail. The equivalence with the square test is proved in fits_example. -/
+def fits (N : ℕ) (quarter : Bool) (m : ℕ) : Prop :=
+  4 ≤ m ∧ 4 ∣ m ∧
+    if quarter then
+      m+1 < N ∧ (m+8)^2 ≤ 12*N+52
+    else m+1 ≤ N
+
+/-- The sum of the block norms is the norm of the first block,
+followed by m/4−1 complete blocks and one singleton. -/
+def ratio (m : ℕ) : ℝ :=
+  let x := 2/(3*(m:ℝ))
+  let first := Real.sqrt ((1/3:ℝ)^2+3*x^2)
+  (first+((m:ℝ)/4-1)*2*x+x)^2 - ((1/3:ℝ)^2+m*x^2)
+
+def scale (N : ℕ) (q : Bool) : ℝ :=
+  if q then Real.sqrt (3*N) else N/2
+
+/-- The paper uses v = 1/(3 scale). -/
+def relativeLoss (N m : ℕ) (q : Bool) : ℝ :=
+  (1/3 - ratio m) / (2 * (1/(3 * scale N q)))
+
+def reported (N m y : ℕ) (q : Bool) : Prop :=
+  IsGreatest {t | fits N q t} m ∧
+    (2*(y:ℝ)-1)/2000000 < relativeLoss N m q ∧
+    relativeLoss N m q < (2*(y:ℝ)+1)/2000000
+
+end FourLetterTable
 end EntropyGrouping
 end
